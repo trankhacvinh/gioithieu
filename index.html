@@ -1,0 +1,1984 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vinh Trần · Full-Stack .NET Developer & Technical PM</title>
+<meta name="description" content="Full-Stack .NET Developer & Technical PM. Xây dựng hệ thống thực chiến từ kiến trúc đến vận hành: IoT, chấm công, Zalo Mini App, bảo trì nhà máy, POS.">
+<meta property="og:title" content="Vinh Trần · Full-Stack .NET Developer & Technical PM">
+<meta property="og:description" content="Xây dựng hệ thống thực chiến, từ kiến trúc đến vận hành.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#173572">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23173572'/%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23E8F1FA' stroke-width='1.5'/%3E%3Ctext x='16' y='20.5' text-anchor='middle' font-family='monospace' font-size='11' fill='%23E8F1FA'%3EVT%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700;800&family=Barlow:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Patrick+Hand&display=swap&subset=vietnamese" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<script type="importmap">
+{
+ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+ },
+ "integrity": {
+  "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js": "sha384-GY5FqjttLCFRt/McQbyaVdCk2O1IQtOeX8Py6NfD89BIAsIyJFRl4UgSXrk2vXAk",
+  "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/postprocessing/EffectComposer.js": "sha384-L+Ns9skCAqjab7aG8LH5VLknBCoENW7p37sOj39jnITwlWZFabWc29JwzgYf6ygy",
+  "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/postprocessing/RenderPass.js": "sha384-JBzMcXwTgF2e9tw3AU4+jg+nVDdl7hTHlT0C5qZVa/1DUUe/KIm4L3e2jorIH28/",
+  "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/postprocessing/BokehPass.js": "sha384-Nn0RmEiaTdiSqQqjBV9MhML63mrtaDotlDUJMGkkHWxwYdFzCq2BjhgsUWshL5jJ",
+  "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/shaders/CopyShader.js": "sha384-kzVlcj2amFaRNIWZ5zE0PmIN+QTNWWvrgKk31S8N/7w0nf7Qq3xqxHRLbD2UPPSl",
+  "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/postprocessing/ShaderPass.js": "sha384-zetU6HhR/vTtgSvnS9DE+GQPZhVT/ZOSLa/1+DSM6rkM9hvBgQWr9bCEosZt93ch",
+  "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/postprocessing/MaskPass.js": "sha384-SDM80tiGflO8UDV/QzR/mASjcc/+wF7KfRVFNHJUIPcTctwoPI8GoWVTlccZw7V4",
+  "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/postprocessing/Pass.js": "sha384-gSqIFh8vMmp1veyOysIS3KPVUl/A5JPefYvW4b89OeYeW0bwkrjN7qcC1h0XJK/K",
+  "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/shaders/BokehShader.js": "sha384-As1skKWkcI7eWCAisg4AV2nHjz8zH2ma2ZuJs2yTyhM5Wg8wq6WMgvAUhp/8GPn8",
+  "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/GLTFLoader.js": "sha384-Lq1Wl94so5JCKGDvezrdVMJhdeKQkwb8iwRo59QrPPd61CnrCJZLxYmFlQ8ZuOKR",
+  "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/utils/BufferGeometryUtils.js": "sha384-wOjwauvHlJO7K6APr7FmMGH2nupQa3Ndzas9bJZhsAMOK055efJud8ns4aYmASKv",
+  "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/environments/RoomEnvironment.js": "sha384-9ItPPH2vgKbkvgrqTKq7ptGYe+WuAnqlZtlqleJW4/CJjnM5R7C+efD6iS7ADPJ9"
+ }
+}
+</script>
+<style>
+/* Style: Lemo-Opuscar "Blueprint" — white line work on Prussian blue; one red stamp, used once. */
+:root{
+  --table:#0A0F17; --b0:#10285A; --b1:#173572; --b2:#22498F;
+  --line:#E8F1FA; --dim:rgba(232,241,250,.68); --faint:rgba(232,241,250,.2); --hair:rgba(232,241,250,.07);
+  --stamp:#E5432D;
+  --wrap:1320px; --pad:clamp(20px,4vw,56px);
+  --f-d:'Barlow Condensed',system-ui,sans-serif; --f-b:'Barlow',system-ui,sans-serif;
+  --f-m:'JetBrains Mono',ui-monospace,monospace; --f-h:'Patrick Hand','Comic Sans MS',cursive;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--b1);color:var(--line);font:400 17px/1.55 var(--f-b);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img,svg{display:block;max-width:100%}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.mono{font-family:var(--f-m);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.wrap{width:100%;max-width:var(--wrap);margin-inline:auto;padding-inline:var(--pad)}
+:focus-visible{outline:2px solid var(--line);outline-offset:3px;border-radius:2px}
+.skip{position:fixed;left:16px;top:-60px;z-index:100;background:var(--line);color:var(--b0);padding:10px 16px;font:500 14px var(--f-m);text-decoration:none;transition:top .2s}
+.skip:focus{top:12px}
+
+/* paper: cyanotype sheet, grid, fold, grain */
+.paper{position:fixed;inset:0;z-index:-2;background:
+  radial-gradient(110% 80% at 18% 8%,#2A58A6 0,transparent 58%),
+  radial-gradient(90% 70% at 88% 92%,#0E2350 0,transparent 62%),
+  linear-gradient(90deg,transparent calc(50% - 1px),rgba(255,255,255,.045) 50%,rgba(0,0,0,.14) calc(50% + 1px),transparent calc(50% + 3px)),
+  var(--b1)}
+.paper::before{content:"";position:absolute;inset:0;background-image:
+  linear-gradient(var(--hair) 1px,transparent 1px),linear-gradient(90deg,var(--hair) 1px,transparent 1px),
+  linear-gradient(rgba(232,241,250,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(232,241,250,.05) 1px,transparent 1px);
+  background-size:24px 24px,24px 24px,120px 120px,120px 120px}
+.paper::after,.grain::after{content:"";position:absolute;inset:0;opacity:.32;mix-blend-mode:overlay;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* CAD crosshair (pointer devices only) */
+.xh{position:fixed;pointer-events:none;z-index:60;background:var(--faint);opacity:0;transition:opacity .3s}
+.xh-x{left:0;right:0;top:0;height:1px}.xh-y{top:0;bottom:0;left:0;width:1px}
+.has-xh .xh{opacity:1}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:50;height:64px;display:flex;align-items:center;
+  background:linear-gradient(rgba(16,40,90,.86),rgba(16,40,90,.6));backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--faint)}
+.nav .wrap{display:flex;align-items:center;gap:28px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 20px/1 var(--f-d);letter-spacing:.02em;min-height:44px}
+.brand i{width:34px;height:34px;border:1.5px solid var(--line);border-radius:50%;display:grid;place-items:center;font:500 11px var(--f-m);font-style:normal;transition:transform .5s var(--ease)}
+.brand:hover i{transform:rotate(-90deg)}
+.nav-links{display:flex;gap:6px;margin-left:auto;list-style:none;padding:0;margin-block:0}
+.nav-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;text-decoration:none}
+.coords{font:400 11px var(--f-m);color:var(--dim);letter-spacing:.06em;min-width:150px;text-align:right}
+.ul{background:linear-gradient(currentColor,currentColor) 0 calc(100% - 10px)/0 1px no-repeat;transition:background-size .35s var(--ease)}
+.ul:hover{background-size:100% 1px}
+.menu-btn{font:500 11px var(--f-m);letter-spacing:.08em;text-transform:uppercase;color:var(--line);background:none;border:1px solid var(--faint);border-radius:999px;min-height:44px;padding:0 14px;cursor:pointer;transition:border-color .2s,background .2s}
+.menu-btn:hover{border-color:var(--line);background:rgba(232,241,250,.06)}
+.menu-btn{display:none}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:2px;font:500 13px var(--f-m);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;cursor:pointer;
+  transition:transform .25s var(--ease),background .25s,color .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn-solid{background:var(--line);color:var(--b0);box-shadow:4px 4px 0 rgba(0,0,0,.25)}
+.btn-solid:hover{box-shadow:6px 6px 0 rgba(0,0,0,.28)}
+.btn-line{border:1px solid var(--line);color:var(--line)}
+.btn-line:hover{background:rgba(232,241,250,.08)}
+.btn svg{width:16px;height:16px;transition:transform .3s var(--ease)}
+.btn:hover svg{transform:translateX(3px)}
+
+/* svg drawing conventions */
+.dw{fill:none;stroke:var(--line);stroke-linecap:round;stroke-linejoin:round}
+.dw .w1{stroke-width:2}.dw .w2{stroke-width:1.3}.dw .w3{stroke-width:.8;opacity:.7}
+.dw .cl{stroke-width:.8;stroke-dasharray:14 4 2 4;opacity:.55}
+.dw .hid{stroke-width:1;stroke-dasharray:4 4;opacity:.6}
+.dw text{fill:var(--line);stroke:none;font:500 11px var(--f-m);letter-spacing:.06em}
+.dw .t-dim{fill:var(--dim)}
+.dw .t-h{font:400 15px var(--f-h);letter-spacing:0}
+.dw .paperfill{fill:var(--b1)}
+.dw .hatch{fill:url(#hatch);stroke:none}
+.pulse{stroke-width:2.6;stroke-dasharray:3 97;animation:pulse 3.2s linear infinite}
+.pulse.p2{animation-delay:-1.1s}.pulse.p3{animation-delay:-2.2s}.pulse.p4{animation-delay:-.6s}.pulse.p5{animation-delay:-1.7s}
+@keyframes pulse{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+
+/* hero */
+.hero{position:relative;min-height:100svh;padding-top:64px;display:flex;align-items:center;overflow:hidden}
+.hero-focus{position:relative;width:100%}
+.hero-grid{display:grid;grid-template-columns:5fr 7fr;gap:clamp(24px,4vw,64px);align-items:center;padding-block:48px 72px}
+.sheet-id{display:flex;gap:18px;color:var(--dim);margin:0 0 20px}
+.sheet-id span+span::before{content:"/";margin-right:18px;opacity:.5}
+h1{margin:0;font:800 clamp(80px,11.5vw,190px)/.92 var(--f-d);letter-spacing:-.01em;text-transform:uppercase}
+.h1-line{display:block;overflow:hidden;padding-block:.24em .05em;margin-block:-.16em -.05em}
+.h1-line .ch{display:inline-block;transform-origin:50% 100%}
+.h1-line>span{display:block}
+.h1-line.outline>span{color:transparent;-webkit-text-stroke:2px var(--line)}
+.role{margin:28px 0 6px;font:500 clamp(18px,1.6vw,22px)/1.3 var(--f-d);letter-spacing:.06em;text-transform:uppercase}
+.tagline{margin:0 0 34px;font:400 clamp(22px,2vw,28px)/1.25 var(--f-h);color:var(--dim);max-width:30ch}
+.actions{display:flex;flex-wrap:wrap;gap:14px}
+.hero-draw{position:relative}
+.hero-draw svg{width:100%;height:auto;overflow:visible}
+#hero-svg text{font-size:14px}
+#hero-svg .t-h{font-size:19px}
+#hero-svg .t-big{font-size:38px}
+.dw .t-big{font:800 38px var(--f-d);letter-spacing:.01em}
+#hero-svg .role-t{font:500 13px var(--f-m);letter-spacing:.24em}
+.dial{transform-box:view-box;transform-origin:300px 300px;animation:spin 120s linear infinite}
+.title-block{position:absolute;right:var(--pad);bottom:24px;display:grid;grid-template-columns:auto auto auto auto;border:1px solid var(--dim);font:400 10px/1 var(--f-m);letter-spacing:.08em;text-transform:uppercase}
+.title-block div{padding:8px 12px;border-right:1px solid var(--faint)}
+.title-block div:last-child{border-right:0}
+.title-block b{display:block;font-weight:500;color:var(--dim);margin-bottom:5px;font-size:9px}
+.depth{position:absolute;pointer-events:none}
+.depth-far{inset:-6%;filter:blur(5px);opacity:.5}
+.depth-type{right:calc(var(--pad) - 1vw);bottom:6%;font:800 clamp(120px,19vw,300px)/.8 var(--f-d);color:transparent;-webkit-text-stroke:1px rgba(232,241,250,.13);filter:blur(1.5px);white-space:nowrap}
+.depth-near{right:-4%;bottom:-10%;width:min(46vw,620px);filter:blur(11px);opacity:.42}
+.zones{position:absolute;inset:64px 0 auto;display:flex;justify-content:space-between;padding:6px var(--pad);color:var(--faint);font:400 10px var(--f-m)}
+
+/* case files: the drafting table */
+.cases{position:relative;background:var(--table);overflow:hidden}
+.cases::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 60% at 50% 55%,rgba(42,88,166,.22),transparent 70%);pointer-events:none}
+.cases-in{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-block:88px 36px}
+.cases-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:28px}
+h2{margin:0;font:700 clamp(44px,5.4vw,84px)/1.04 var(--f-d);text-transform:uppercase;letter-spacing:-.005em}
+.kicker{display:block;color:var(--dim);margin-bottom:14px}
+.also{color:var(--dim);text-align:right;max-width:32ch;line-height:1.7}
+.track{--sw:min(1080px,78vw);display:flex;gap:6vw;width:max-content;padding-inline:calc((100vw - var(--sw))/2)}
+.sheet{position:relative;flex:0 0 var(--sw);height:min(620px,64svh);display:grid;grid-template-columns:1.12fr 1fr;
+  background:radial-gradient(100% 90% at 15% 0%,#2A58A6,transparent 60%),var(--b1);
+  box-shadow:0 40px 90px -20px rgba(0,0,0,.7),0 0 0 1px rgba(232,241,250,.25);will-change:filter,transform}
+.sheet::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--hair) 1px,transparent 1px),linear-gradient(90deg,var(--hair) 1px,transparent 1px);background-size:24px 24px;pointer-events:none}
+.sheet::after{content:"";position:absolute;inset:10px;border:1px solid var(--dim);pointer-events:none}
+.sheet>*{position:relative;z-index:1}
+.sheet-art{display:flex;align-items:center;justify-content:center;padding:36px 20px 36px 40px;border-right:1px solid var(--faint);margin-block:10px}
+.sheet-art svg{width:100%;height:100%;max-height:100%}
+.sheet-notes{padding:40px 44px 34px 36px;display:flex;flex-direction:column}
+.sheet-no{color:var(--dim);display:flex;justify-content:space-between}
+.sheet h3{margin:12px 0 22px;font:700 clamp(34px,3.4vw,52px)/.95 var(--f-d);text-transform:uppercase}
+.flow{margin:0;display:grid;gap:4px;flex:1}
+.flow div{display:grid;grid-template-columns:34px 1fr;column-gap:14px;padding:10px 0;border-top:1px solid var(--faint)}
+.flow dt{grid-row:span 2;width:30px;height:30px;border:1.3px solid var(--line);border-radius:50%;display:grid;place-items:center;font:500 11px var(--f-m)}
+.flow .lab{font:400 19px/1 var(--f-h);color:var(--dim);margin-bottom:4px}
+.flow dd{margin:0;font-size:15.5px;line-height:1.45}
+.parts{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:14px 0 0;margin:0;border-top:1px solid var(--faint)}
+.parts li{border:1px solid var(--faint);padding:5px 9px;font:400 10.5px var(--f-m);letter-spacing:.06em;text-transform:uppercase}
+.ruler{position:relative;margin:26px auto 0;width:min(520px,70vw);height:30px;color:var(--dim)}
+.ruler::before{content:"";position:absolute;left:0;right:0;top:8px;height:1px;background:var(--faint)}
+.ruler ol{display:flex;justify-content:space-between;list-style:none;margin:0;padding:0;font:400 10px var(--f-m)}
+.ruler li{position:relative;padding-top:16px;width:20px;text-align:center}
+.ruler li::before{content:"";position:absolute;left:50%;top:3px;width:1px;height:10px;background:var(--dim)}
+.ruler-mark{position:absolute;top:2px;left:0;width:12px;height:12px;margin-left:4px;border:1.5px solid var(--line);border-radius:50%;background:var(--table)}
+/* card loops: 2.5–4 s */
+.spin{transform-box:fill-box;transform-origin:center;animation:spin 4s linear infinite}
+.clockhand{transform-box:view-box;animation:spin 4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.scan{animation:scan 2.5s ease-in-out infinite alternate}
+@keyframes scan{from{transform:translateY(0)}to{transform:translateY(46px)}}
+.blink{animation:blink 2.5s steps(1) infinite}
+@keyframes blink{50%{opacity:.15}}
+.paperout{animation:paperout 3.2s var(--ease) infinite}
+@keyframes paperout{0%{transform:translateY(70px)}55%,85%{transform:translateY(0)}100%{transform:translateY(0);opacity:0}}
+.wave{stroke-dasharray:100 12;animation:wave 3s linear infinite}
+@keyframes wave{to{stroke-dashoffset:-112}}
+.colscan{animation:colscan 3.5s steps(7) infinite}
+@keyframes colscan{from{transform:translateX(0)}to{transform:translateX(140px)}}
+.ripple{transform-box:fill-box;transform-origin:center;animation:ripple 2.8s var(--ease) infinite}
+@keyframes ripple{0%{transform:scale(.2);opacity:.9}70%,100%{transform:scale(1.6);opacity:0}}
+
+/* showcase film: Three.js, letterboxed */
+.film{position:relative;background:#050a14}
+.film-stage{position:relative;height:100svh;overflow:hidden;--lb:clamp(44px,calc((100svh - 100vw / 2.39) / 2),15svh)}
+.film-gl,.film-still{position:absolute;inset:0;width:100%;height:100%;display:block}
+.film-still{display:none;background:radial-gradient(50% 45% at 50% 55%,rgba(42,88,166,.6),transparent 70%),linear-gradient(rgba(232,241,250,.06) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,rgba(232,241,250,.06) 1px,transparent 1px) 0 0/40px 40px,#050a14}
+.no-gl .film-still{display:block}
+.film-stage::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;background:radial-gradient(85% 75% at 50% 50%,transparent 50%,rgba(0,0,0,.65))}
+.film-grain{position:absolute;inset:-40%;z-index:2;pointer-events:none;opacity:.1;animation:grain .5s steps(3) infinite;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+@keyframes grain{33%{transform:translate(-4%,3%)}66%{transform:translate(3%,-4%)}}
+.film-bar{position:absolute;left:0;right:0;height:var(--lb);background:#000;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:16px;padding-inline:var(--pad)}
+.film-bar.top{top:0}
+.film-bar.bottom{bottom:0;flex-direction:column;justify-content:center}
+.film-bar .mono{color:rgba(232,241,250,.55);font-size:11px}
+.rec i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--line);margin-right:8px;vertical-align:1px;animation:blink 2.5s steps(1) infinite}
+.film-title{position:absolute;inset:var(--lb) 0;z-index:2;display:grid;place-content:center;text-align:center;padding-inline:var(--pad);pointer-events:none;text-shadow:0 2px 30px rgba(0,0,0,.6)}
+.film-title h2{font-size:clamp(46px,7.4vw,124px)}
+.strip{display:flex;gap:clamp(16px,4vw,56px);list-style:none;margin:0;padding:0;font:500 11px var(--f-m);letter-spacing:.16em;text-transform:uppercase;color:rgba(232,241,250,.38)}
+.strip li{transition:color .3s}
+.strip li.on{color:var(--line)}
+.strip-bar{position:relative;width:min(520px,72vw);height:1px;margin-top:12px;background:rgba(232,241,250,.16)}
+.strip-bar i{position:absolute;inset:0;background:var(--line);transform-origin:left;transform:scaleX(0)}
+.chapters{position:absolute;left:var(--pad);top:var(--lb);bottom:var(--lb);width:min(420px,36vw);z-index:3;pointer-events:none}
+.chapters::before{content:"";position:absolute;inset:0 -60% 0 calc(-1 * var(--pad));z-index:-1;background:linear-gradient(90deg,rgba(5,10,20,.82),rgba(5,10,20,.4) 55%,transparent)}
+.chapter{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center}
+.js .chapter{clip-path:polygon(0% 0%,0% 0%,-30% 100%,-30% 100%)}
+.ch-no{display:block;margin-bottom:6px;font:800 clamp(88px,10vw,160px)/.8 var(--f-d);color:transparent;-webkit-text-stroke:1.5px rgba(159,214,255,.7)}
+.chapter h3{margin:0;font:700 clamp(40px,4.2vw,66px)/1.02 var(--f-d);text-transform:uppercase}
+.chapter h3 .mono{display:block;color:var(--dim);margin-bottom:8px}
+.ch-line{margin:12px 0 18px;font:400 clamp(20px,1.8vw,26px)/1.3 var(--f-h);color:var(--dim)}
+.ch-list{list-style:none;margin:0;padding:0;border-left:1px solid rgba(232,241,250,.22)}
+.ch-list li{position:relative;padding:6px 0 6px 18px}
+.ch-list li::before{content:"";position:absolute;left:-1px;top:50%;width:10px;height:1px;background:#9fd6ff}
+.film-labels{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.fl-layer,.fl-node{position:absolute;left:0;top:0;white-space:nowrap;opacity:0;will-change:transform,opacity}
+.fl-layer{translate:0 -50%;padding-left:24px;font:500 11px var(--f-m);letter-spacing:.14em;text-transform:uppercase;transform-origin:0 50%}
+.fl-layer::before{content:"";position:absolute;left:0;top:50%;width:18px;height:1px;background:var(--line)}
+.fl-layer b{font-weight:500;color:#9fd6ff;margin-right:8px}
+.fl-layer.flip{translate:-100% -50%;padding:0 24px 0 0;transform-origin:100% 50%}
+.fl-layer.flip::before{left:auto;right:0}
+.fl-node{translate:-50% calc(-100% - 12px);padding:5px 9px;font:400 17px/1 var(--f-h);background:rgba(5,10,20,.6);border:1px solid rgba(232,241,250,.35);border-radius:2px;transform-origin:50% 100%}
+.fl-node::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:12px;background:rgba(232,241,250,.5)}
+html:not(.js) .film-stage{height:auto;min-height:100svh;padding:calc(var(--lb) + 48px) var(--pad)}
+html:not(.js) .film-title,html:not(.js) .chapters,html:not(.js) .chapter{position:relative;inset:auto;width:auto}
+html:not(.js) .film-title{margin-bottom:48px}
+html:not(.js) .chapters{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:36px}
+html:not(.js) .chapters::before{display:none}
+
+/* bill of materials */
+.section{position:relative;min-height:100svh;display:flex;align-items:center;padding-block:110px 72px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:44px}
+.bom{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--dim)}
+.bom-col{border-right:1px solid var(--faint)}
+.bom-col:last-child{border-right:0}
+.bom-col header{display:flex;align-items:center;gap:16px;padding:22px 24px;border-bottom:1px solid var(--dim)}
+.bom-col header span{font:800 64px/.8 var(--f-d);color:transparent;-webkit-text-stroke:1.5px var(--line)}
+.bom-col h3{margin:0;font:700 24px/1 var(--f-d);text-transform:uppercase;letter-spacing:.02em}
+.bom-col ul{list-style:none;margin:0;padding:0}
+.bom-col li{position:relative;display:grid;grid-template-columns:42px 1fr auto;align-items:center;gap:10px;min-height:58px;padding:8px 24px;border-bottom:1px solid var(--faint);transition:background .25s}
+.bom-col li:last-child{border-bottom:0}
+.bom-col li::after{content:"";position:absolute;left:24px;right:24px;bottom:-1px;height:1px;background:var(--line);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
+.bom-col li:hover{background:rgba(232,241,250,.05)}
+.bom-col li:hover::after{transform:scaleX(1)}
+.bom-col li .no{font:400 11px var(--f-m);color:var(--dim)}
+.bom-col li .nm{font-size:16px}
+.ico{display:flex;gap:5px}
+.ico img{width:30px;height:30px;padding:5px;background:var(--line);border-radius:3px;transition:transform .25s var(--ease)}
+.bom-col li:hover .ico img{transform:translateY(-2px)}
+
+/* assembly: BOM items fall in, become parts, lock into a car that drives off */
+.garage-stage{position:relative;height:100svh;overflow:hidden}
+.garage-gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+.garage-head{position:absolute;left:0;right:0;top:0;margin-inline:auto;padding-top:110px;z-index:1;pointer-events:none}
+.garage-read{position:absolute;left:0;right:0;bottom:36px;margin-inline:auto;z-index:1;display:flex;gap:18px;align-items:center;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);pointer-events:none}
+.garage-read .g-step{color:var(--line)}
+.garage-read .g-count{padding-left:18px;border-left:1px solid var(--faint)}
+.garage.no-gl .garage-stage{height:auto;padding-bottom:60px}
+.garage.no-gl .garage-head{position:static}
+.garage.no-gl .garage-gl,.garage.no-gl .garage-read{display:none}
+.fall{position:fixed;inset:0;z-index:40;pointer-events:none;overflow:hidden}
+.chip{position:absolute;left:0;top:0;display:flex;gap:8px;align-items:center;padding:7px 11px;font:500 11px var(--f-m);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;color:var(--line);background:var(--b1);border:1px solid var(--line);box-shadow:0 10px 24px rgba(5,10,20,.35);opacity:0;will-change:transform,opacity}
+.chip b{font-weight:500;color:#9fd6ff}
+.bom li.taken>*{opacity:.16;transition:opacity .3s}
+.bom li.taken{background:repeating-linear-gradient(-45deg,transparent 0 6px,rgba(232,241,250,.06) 6px 7px)}
+
+/* PMedia services */
+.svc{position:relative;overflow:hidden}
+.ramp{background:var(--table)}
+.ramp-stage{position:relative;height:100svh;display:flex;flex-direction:column;justify-content:center;gap:clamp(16px,3svh,32px);padding-block:88px 26px}
+.ramp-head{display:flex;align-items:end;justify-content:space-between;gap:24px}
+.ramp-line{margin:0;max-width:30ch;font:400 clamp(20px,1.8vw,26px)/1.3 var(--f-h);color:var(--dim)}
+.reel{position:relative;flex:1;min-height:0}
+.reel-strip{--fw:min(980px,72vw);position:absolute;inset:0 auto 0 0;display:flex;gap:4vw;margin:0;padding:0;list-style:none;will-change:transform}
+.frame{position:relative;flex:0 0 var(--fw);display:flex;flex-direction:column;justify-content:flex-end;padding:44px clamp(24px,4vw,56px);background:linear-gradient(160deg,#13254d,#0b1528);border:1px solid var(--faint);overflow:hidden;transition:opacity .3s}
+.frame::before,.frame::after{content:"";position:absolute;left:0;right:0;top:10px;height:12px;background:repeating-linear-gradient(90deg,transparent 0 14px,rgba(232,241,250,.16) 14px 26px)}
+.frame::after{top:auto;bottom:10px}
+.frame .fno{position:absolute;right:clamp(16px,3vw,44px);top:30px;font:800 clamp(110px,15vw,230px)/.8 var(--f-d);color:transparent;-webkit-text-stroke:1.5px rgba(159,214,255,.38)}
+.frame .tcode{position:absolute;left:clamp(24px,4vw,56px);top:36px;color:var(--dim);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.frame h3{margin:0;font:700 clamp(52px,7vw,116px)/.92 var(--f-d);text-transform:uppercase}
+.frame p{margin:14px 0 0;max-width:34ch;font-size:clamp(16px,1.3vw,19px);line-height:1.45;color:var(--dim)}
+.js .frame{opacity:.4}
+.js .frame.on{opacity:1}
+.tl-read{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;margin-bottom:8px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.tl-read b{min-width:6ch;font:500 20px var(--f-m);letter-spacing:0;color:var(--line)}
+.tl-box{position:relative;border-block:1px solid var(--faint)}
+.tl-graph{display:block;width:100%;height:56px}
+.tl-curve{fill:none;stroke:#9fd6ff;stroke-width:1.5;vector-effect:non-scaling-stroke}
+.tl-fill{fill:rgba(159,214,255,.1);stroke:none}
+.tl-head{position:absolute;top:-6px;bottom:-6px;left:0;width:1px;background:var(--line)}
+.tl-head::before{content:"";position:absolute;top:-4px;left:-5px;border:5px solid transparent;border-top-color:var(--line)}
+.tl-k{position:absolute;top:50%;width:9px;height:9px;margin:-5px 0 0 -5px;border:1.3px solid var(--line);background:var(--table);transform:rotate(45deg)}
+html:not(.js) .ramp-stage{height:auto}
+html:not(.js) .reel-strip{position:static;flex-direction:column}
+html:not(.js) .frame{flex:none;min-height:260px}
+html:not(.js) .ramp-tl{display:none}
+
+.room{background:#0b1736}
+.room-stage{position:relative;height:100svh}
+.room-gl,.studio-gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+.room-head{position:absolute;left:0;right:0;top:0;margin-inline:auto;padding-top:96px;z-index:1;pointer-events:none}
+.room-head::before{content:"";position:absolute;inset:0 0 -60px;z-index:-1;background:linear-gradient(180deg,rgba(11,23,54,.85) 55%,transparent)}
+.room-line{margin:12px 0 0;max-width:34ch;font:400 clamp(20px,1.8vw,26px)/1.3 var(--f-h);color:var(--dim)}
+.room-roles{position:absolute;left:0;right:0;bottom:30px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 26px;list-style:none;counter-reset:r;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);z-index:1}
+.room-roles li{counter-increment:r}
+.vf .focus{transition:left .5s var(--ease),top .5s var(--ease)}
+@media (max-width:899px){.reel-strip{--fw:84vw}.frame{padding:30px 22px}.ramp-head{flex-direction:column;align-items:start}.room-head{padding-top:84px}.vf .set,.vf .vtc{display:none}}
+.room-roles li::before{content:"0" counter(r) " ";color:#9fd6ff}
+.room.no-gl .room-stage,.studio.no-gl .studio-stage{height:auto;min-height:70svh}
+
+.studio{background:#07090c}
+.studio-stage{position:relative;height:100svh;overflow:hidden}
+.vf{position:absolute;inset:clamp(72px,10svh,96px) var(--pad) clamp(20px,4svh,40px);z-index:1;pointer-events:none;font:500 11px var(--f-m);letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.86)}
+.vf .c{position:absolute;width:30px;height:30px;border:0 solid rgba(255,255,255,.8)}
+.vf .c1{left:0;top:0;border-width:1.5px 0 0 1.5px}.vf .c2{right:0;top:0;border-width:1.5px 1.5px 0 0}
+.vf .c3{left:0;bottom:0;border-width:0 0 1.5px 1.5px}.vf .c4{right:0;bottom:0;border-width:0 1.5px 1.5px 0}
+.vf .thirds{position:absolute;inset:0;background:linear-gradient(90deg,transparent calc(33.33% - .5px),rgba(255,255,255,.14) calc(33.33% - .5px) calc(33.33% + .5px),transparent 0,transparent calc(66.66% - .5px),rgba(255,255,255,.14) calc(66.66% - .5px) calc(66.66% + .5px),transparent 0),linear-gradient(180deg,transparent calc(33.33% - .5px),rgba(255,255,255,.14) calc(33.33% - .5px) calc(33.33% + .5px),transparent 0,transparent calc(66.66% - .5px),rgba(255,255,255,.14) calc(66.66% - .5px) calc(66.66% + .5px),transparent 0)}
+.vf .focus{position:absolute;left:50%;top:50%;width:76px;height:52px;margin:-26px 0 0 -38px;border:1px solid rgba(255,255,255,.7);border-radius:2px}
+.vf .rec{position:absolute;left:44px;top:12px;display:flex;align-items:center;gap:8px}
+.vf .rec b{width:9px;height:9px;border-radius:50%;background:#ff3b30;animation:blink 1.2s steps(1) infinite}
+.vf .vtc{position:absolute;left:50%;top:12px;transform:translateX(-50%)}
+.vf .shot{position:absolute;right:44px;top:12px}
+.vf .set{position:absolute;right:44px;bottom:12px;color:rgba(255,255,255,.7)}
+.studio-head{position:absolute;left:0;right:0;bottom:clamp(64px,11svh,120px);margin-inline:auto;z-index:2;pointer-events:none;text-shadow:0 2px 24px rgba(0,0,0,.6)}
+.studio-head p{margin:10px 0 0;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.78)}
+
+/* the year marker: 2014 at the top, this year at the bottom, then it grows into the closing backdrop */
+.yr{position:fixed;left:6px;top:0;z-index:45;display:flex;flex-direction:column;align-items:center;gap:7px;width:22px;padding:9px 0;border:1px solid var(--dim);border-radius:999px;background:rgba(16,40,90,.88);color:var(--line);pointer-events:none;will-change:transform,opacity}
+.yr i{width:6px;height:6px;border-radius:50%;background:#9fd6ff}
+.yr-y{writing-mode:vertical-rl;transform:rotate(180deg);font:500 11px var(--f-m);letter-spacing:.14em}
+.yr-rail{position:fixed;left:16px;top:84px;bottom:22px;width:1px;z-index:44;pointer-events:none;background:linear-gradient(var(--faint),var(--faint)) center/1px 100% no-repeat}
+.yr-rail::before{content:"";position:absolute;left:-3px;width:7px;top:0;bottom:0;background:repeating-linear-gradient(180deg,var(--dim) 0 1px,transparent 1px calc(100% / 12))}
+.yr-bg{position:fixed;right:-1vw;bottom:-2vw;z-index:0;pointer-events:none;opacity:0;text-align:right;transform-origin:50% 50%}
+.yr-bg b{display:block;font:800 clamp(180px,32vw,540px)/.8 var(--f-d);color:rgba(232,241,250,var(--f,0));-webkit-text-stroke:2px rgba(232,241,250,.14)}
+.yr-bg span{display:block;margin:0 3vw 14px 0;font:500 12px var(--f-m);letter-spacing:.18em;text-transform:uppercase;color:rgba(232,241,250,.45)}
+.close .close-grid,footer .wrap{position:relative;z-index:1}
+@media (max-width:899px){.yr-rail{display:none}.yr{left:2px;width:17px}.yr-y{font-size:9.5px}}
+
+/* general notes */
+.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,48px)}
+.note{border-top:1px solid var(--dim);padding-top:22px}
+.note svg{width:100%;max-width:240px;height:150px;margin-bottom:18px}
+.note .mono{color:var(--dim)}
+.note h3{margin:8px 0 10px;font:700 30px/1 var(--f-d);text-transform:uppercase}
+.note p{margin:0;font:400 23px/1.3 var(--f-h);max-width:24ch}
+
+/* close */
+.close{background:var(--b0)}
+.close-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(24px,5vw,80px);align-items:center;width:100%}
+.close h2{font-size:clamp(52px,7vw,112px)}
+.close p.lead{font:400 26px/1.3 var(--f-h);color:var(--dim);margin:22px 0 34px;max-width:28ch}
+.tb{position:relative;border:1px solid var(--line);font:400 12px var(--f-m);letter-spacing:.06em;text-transform:uppercase}
+.tb div{display:grid;grid-template-columns:120px 1fr;border-bottom:1px solid var(--faint)}
+.tb div:last-of-type{border-bottom:0;min-height:120px}
+.tb b{font-weight:500;color:var(--dim);padding:14px 16px;border-right:1px solid var(--faint)}
+.tb span{padding:14px 16px}
+.stamp{position:absolute;right:26px;bottom:22px;transform:rotate(-9deg);color:var(--stamp);border:4px double var(--stamp);border-radius:8px;padding:10px 18px;font:800 26px/1 var(--f-d);letter-spacing:.06em;text-transform:uppercase;mix-blend-mode:screen;opacity:.94;
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 1.7'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 1.7'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.stamp small{display:block;font:500 10px var(--f-m);letter-spacing:.12em;margin-top:6px}
+footer{border-top:1px solid var(--faint);background:var(--b0)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;padding-block:22px;color:var(--dim);font:400 11px var(--f-m);letter-spacing:.06em}
+
+/* states */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .pulse{opacity:0}
+}
+
+/* tablet / phone */
+@media (max-width:1100px){
+  .coords{display:none}
+  .title-block{display:none}
+}
+@media (max-width:899px){
+  body{font-size:16px}
+  .menu-btn{display:inline-flex;align-items:center;margin-left:auto}
+  .nav-links{position:fixed;top:64px;left:0;right:0;height:calc(100svh - 64px);overflow:auto;/* nav's backdrop-filter makes it the containing block */flex-direction:column;gap:0;padding:24px var(--pad);background:var(--b0);margin:0;display:none}
+  .menu-open .nav-links{display:flex}
+  .nav-links a{font:700 40px/1 var(--f-d);text-transform:uppercase;min-height:64px;border-bottom:1px solid var(--faint);width:100%;padding:0}
+  .hero-grid{grid-template-columns:1fr;padding-block:40px 56px}
+  .hero-draw{order:2}
+  #hero-svg text{font-size:21px}
+  #hero-svg .role-t{font-size:17px}
+  .chapters{left:var(--pad);right:var(--pad);width:auto;top:auto;height:56%}
+  .chapters::before{inset:-30% calc(-1 * var(--pad)) 0;background:linear-gradient(0deg,rgba(5,10,20,.9),rgba(5,10,20,.5) 60%,transparent)}
+  .chapter{justify-content:flex-end;padding-bottom:14px}
+  .ch-no{font-size:64px}
+  .ch-line{margin:6px 0 10px}
+  .ch-list{display:flex;flex-wrap:wrap;gap:2px 14px;border:0}
+  .ch-list li{padding:2px 0 2px 14px}
+  .ch-list li::before{left:0;width:8px}
+  .strip{gap:14px;font-size:10px;letter-spacing:.1em}
+  .fl-node{font-size:14px;padding:4px 7px}
+  .fl-layer{font-size:10px}
+  .zones{display:none}
+  .actions .btn{flex:1 1 100%;justify-content:center}
+  .cases-in{padding-block:96px 64px}
+  .cases-head{flex-direction:column;align-items:start}
+  .also{text-align:left}
+  .track{--sw:100%;width:auto;flex-direction:column;gap:28px;padding-inline:var(--pad)}
+  .sheet{height:auto;grid-template-columns:1fr}
+  .sheet-art{border-right:0;border-bottom:1px solid var(--faint);margin:10px 10px 0;padding:28px 20px}
+  .sheet-art svg{max-height:300px}
+  .sheet-notes{padding:26px 26px 30px}
+  .ruler{display:none}
+  .section-head{flex-direction:column;align-items:start}
+  .bom{grid-template-columns:1fr}
+  .bom-col{border-right:0;border-bottom:1px solid var(--dim)}
+  .bom-col:last-child{border-bottom:0}
+  .notes{grid-template-columns:1fr;gap:36px}
+  .close-grid{grid-template-columns:1fr}
+  footer .wrap{flex-direction:column}
+}
+@media (min-width:900px) and (max-width:1100px){
+  .sheet-notes{padding:30px 28px}
+  .flow dd{font-size:14.5px}
+  .bom-col li{padding-inline:16px;grid-template-columns:34px 1fr auto}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Bỏ qua tới nội dung</a>
+<div class="paper" aria-hidden="true"></div>
+<div class="xh xh-x" aria-hidden="true"></div><div class="xh xh-y" aria-hidden="true"></div>
+
+<!-- shared drawing defs -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#E8F1FA" stroke-width="1" opacity=".55"/></pattern>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9" fill="none" stroke="#E8F1FA" stroke-width="1.3"/></marker>
+    <filter id="mblur" x="-5%" y="0" width="110%" height="100%"><feGaussianBlur stdDeviation="0 0"/></filter>
+    <clipPath id="printclip"><rect x="380" y="0" width="140" height="238"/></clipPath>
+  </defs>
+</svg>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Vinh Trần, về đầu trang"><i>VT</i>Vinh Trần</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="site-menu">Menu</button>
+    <ul class="nav-links" id="site-menu">
+      <li><a class="ul" href="#showcase">Showcase</a></li>
+      <li><a class="ul" href="#du-an">Dự án</a></li>
+      <li><a class="ul" href="#nang-luc">Năng lực</a></li>
+      <li><a class="ul" href="#ngoai-code">Ngoài code</a></li>
+      <li><a class="ul" href="#dich-vu">Dịch vụ</a></li>
+      <li><a class="ul" href="#lien-he">Liên hệ</a></li>
+    </ul>
+    <span class="coords" aria-hidden="true">X 000.0 · Y 000.0 MM</span>
+  </div>
+</header>
+
+<main id="main">
+<!-- 01 · HERO ─────────────────────────────── -->
+<section class="hero" id="top" data-enter>
+  <div class="zones" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div>
+  <!-- far plane: out of focus -->
+  <svg class="depth depth-far dw" data-depth="12" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <circle class="w3" cx="1180" cy="170" r="300"/><circle class="w3" cx="1180" cy="170" r="240"/>
+    <path class="cl" d="M860 170 H1500 M1180 -150 V490"/>
+    <path class="w3" d="M-20 760 Q 360 600 760 820"/><circle class="w3" cx="140" cy="230" r="90"/>
+  </svg>
+  <div class="depth depth-type" data-depth="8" aria-hidden="true">DEV × PM</div>
+  <div class="hero-focus">
+    <div class="wrap hero-grid">
+      <div class="hero-text" data-depth="30">
+        <p class="sheet-id mono" data-in><span>DWG-00</span><span>Portfolio</span><span>Rev. 2026</span></p>
+        <h1 aria-label="Vinh Trần"><span class="h1-line" aria-hidden="true"><span>Vinh</span></span><span class="h1-line outline" aria-hidden="true"><span>Trần</span></span></h1>
+        <p class="role" data-in>Full-Stack .NET Developer &amp; Technical PM</p>
+        <p class="tagline" data-in>Xây dựng hệ thống thực chiến — từ kiến trúc đến vận hành.</p>
+        <div class="actions" data-in>
+          <a class="btn btn-solid" href="#du-an">Xem mười dự án <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+          <a class="btn btn-line" href="mailto:hello@vinhtran.example">Gửi email</a>
+        </div>
+      </div>
+      <div class="hero-draw" data-depth="22">
+        <svg class="dw" id="hero-svg" viewBox="-110 0 820 600" role="img" aria-label="Vòng đời hệ thống sáu bước: nghiệp vụ, kiến trúc, code, tích hợp, triển khai, vận hành. Một người đi trọn vòng: nửa Developer, nửa Technical PM.">
+          <g class="dial"><path class="w3" d="M544.0 300.0 L562.0 300.0 M549.6 326.2 L556.6 327.0 M545.5 352.2 L552.4 353.6 M538.7 377.6 L545.4 379.7 M529.3 402.1 L535.7 404.9 M511.3 422.0 L526.9 431.0 M503.1 447.5 L508.7 451.6 M486.5 468.0 L491.7 472.6 M468.0 486.5 L472.6 491.7 M447.5 503.1 L451.6 508.7 M422.0 511.3 L431.0 526.9 M402.1 529.3 L404.9 535.7 M377.6 538.7 L379.7 545.4 M352.2 545.5 L353.6 552.4 M326.2 549.6 L327.0 556.6 M300.0 544.0 L300.0 562.0 M273.8 549.6 L273.0 556.6 M247.8 545.5 L246.4 552.4 M222.4 538.7 L220.3 545.4 M197.9 529.3 L195.1 535.7 M178.0 511.3 L169.0 526.9 M152.5 503.1 L148.4 508.7 M132.0 486.5 L127.4 491.7 M113.5 468.0 L108.3 472.6 M96.9 447.5 L91.3 451.6 M88.7 422.0 L73.1 431.0 M70.7 402.1 L64.3 404.9 M61.3 377.6 L54.6 379.7 M54.5 352.2 L47.6 353.6 M50.4 326.2 L43.4 327.0 M56.0 300.0 L38.0 300.0 M50.4 273.8 L43.4 273.0 M54.5 247.8 L47.6 246.4 M61.3 222.4 L54.6 220.3 M70.7 197.9 L64.3 195.1 M88.7 178.0 L73.1 169.0 M96.9 152.5 L91.3 148.4 M113.5 132.0 L108.3 127.4 M132.0 113.5 L127.4 108.3 M152.5 96.9 L148.4 91.3 M178.0 88.7 L169.0 73.1 M197.9 70.7 L195.1 64.3 M222.4 61.3 L220.3 54.6 M247.8 54.5 L246.4 47.6 M273.8 50.4 L273.0 43.4 M300.0 56.0 L300.0 38.0 M326.2 50.4 L327.0 43.4 M352.2 54.5 L353.6 47.6 M377.6 61.3 L379.7 54.6 M402.1 70.7 L404.9 64.3 M422.0 88.7 L431.0 73.1 M447.5 96.9 L451.6 91.3 M468.0 113.5 L472.6 108.3 M486.5 132.0 L491.7 127.4 M503.1 152.5 L508.7 148.4 M511.3 178.0 L526.9 169.0 M529.3 197.9 L535.7 195.1 M538.7 222.4 L545.4 220.3 M545.5 247.8 L552.4 246.4 M549.6 273.8 L556.6 273.0"/></g>
+          <circle class="cl" cx="300" cy="300" r="214"/>
+          <path class="cl" d="M300 20 V580 M20 300 H580"/>
+          <circle class="w2 ln" cx="300" cy="300" r="170"/>
+          <path class="pulse" pathLength="100" d="M300 130 A170 170 0 1 1 299.9 130"/>
+          <path class="pulse p3" pathLength="100" d="M300 130 A170 170 0 1 1 299.9 130"/>
+          <path id="arc-dev" class="w2 ln" d="M410.9 236.0 A128 128 0 0 1 300.0 428.0" marker-start="url(#arr)" marker-end="url(#arr)"/>
+          <path id="arc-pm" class="w2 ln" d="M189.1 364.0 A128 128 0 0 1 300.0 172.0" marker-start="url(#arr)" marker-end="url(#arr)"/>
+          <text class="lb role-t" dy="-10"><textPath href="#arc-dev" startOffset="50%" text-anchor="middle">DEVELOPER</textPath></text>
+          <text class="lb role-t" dy="-10"><textPath href="#arc-pm" startOffset="50%" text-anchor="middle">TECHNICAL PM</textPath></text>
+          <circle class="w1 ln paperfill" cx="300" cy="300" r="92"/>
+          <circle class="w3 ln" cx="300" cy="300" r="84"/>
+          <text class="lb t-big" x="300" y="300" text-anchor="middle">MỘT NGƯỜI</text>
+          <text class="lb t-dim" x="300" y="326" text-anchor="middle">TRỌN VÒNG ĐỜI</text>
+          <text class="lb t-dim" x="300" y="344" text-anchor="middle">HỆ THỐNG</text>
+          <g class="st"><circle class="w1 paperfill" cx="300.0" cy="130.0" r="24"/><text class="lb" x="300.0" y="134.0" text-anchor="middle">01</text></g><path class="w3 ln" d="M300.0 104.0 L300.0 64.0"/><text class="lb" x="300.0" y="14.0" text-anchor="middle">NGHIỆP VỤ</text><g class="st"><circle class="w1 paperfill" cx="447.2" cy="215.0" r="24"/><text class="lb" x="447.2" y="219.0" text-anchor="middle">02</text></g><path class="w3 ln" d="M469.7 202.0 L504.4 182.0"/><text class="lb" x="546.0" y="162.0" text-anchor="start">KIẾN TRÚC</text><g class="st"><circle class="w1 paperfill" cx="447.2" cy="385.0" r="24"/><text class="lb" x="447.2" y="389.0" text-anchor="middle">03</text></g><path class="w3 ln" d="M469.7 398.0 L504.4 418.0"/><text class="lb" x="546.0" y="446.0" text-anchor="start">CODE</text><g class="st"><circle class="w1 paperfill" cx="300.0" cy="470.0" r="24"/><text class="lb" x="300.0" y="474.0" text-anchor="middle">04</text></g><path class="w3 ln" d="M300.0 496.0 L300.0 536.0"/><text class="lb" x="300.0" y="598.0" text-anchor="middle">TÍCH HỢP</text><g class="st"><circle class="w1 paperfill" cx="152.8" cy="385.0" r="24"/><text class="lb" x="152.8" y="389.0" text-anchor="middle">05</text></g><path class="w3 ln" d="M130.3 398.0 L95.6 418.0"/><text class="lb" x="54.0" y="446.0" text-anchor="end">TRIỂN KHAI</text><g class="st"><circle class="w1 paperfill" cx="152.8" cy="215.0" r="24"/><text class="lb" x="152.8" y="219.0" text-anchor="middle">06</text></g><path class="w3 ln" d="M130.3 202.0 L95.6 182.0"/><text class="lb" x="54.0" y="162.0" text-anchor="end">VẬN HÀNH</text>
+          <path class="hid" d="M560 52 C520 52 470 90 452 150"/>
+          <text class="lb t-h" x="566" y="48">viết code như dev</text>
+          <path class="hid" d="M40 560 C80 560 130 520 150 450"/>
+          <text class="lb t-h" x="34" y="582" text-anchor="end">nghĩ như PM</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <!-- near plane: a drafting set square, close to the lens, out of focus -->
+  <svg class="depth depth-near dw" data-depth="60" viewBox="0 0 600 420" aria-hidden="true">
+    <path class="w1" d="M40 400 L560 400 L560 40 Z"/><path class="w2" d="M150 360 L520 360 L520 130 Z"/>
+    <path class="w3" d="M60 400 v-16 M100 400 v-10 M140 400 v-16 M180 400 v-10 M220 400 v-16 M260 400 v-10 M300 400 v-16 M340 400 v-10 M380 400 v-16 M420 400 v-10 M460 400 v-16 M500 400 v-10"/>
+  </svg>
+  <div class="title-block" aria-hidden="true">
+    <div><b>Drawn</b>V. Trần</div><div><b>Role</b>Dev + PM</div><div><b>Stack</b>.NET</div><div><b>Sheet</b>00 / 15</div>
+  </div>
+</section>
+
+<!-- 02 · SHOWCASE FILM — Three.js scene, depth of field, scrubbed by scroll ─── -->
+<section class="film" id="showcase" aria-labelledby="film-h">
+  <div class="film-stage">
+    <canvas class="film-gl" aria-hidden="true"></canvas>
+    <div class="film-still" aria-hidden="true"></div>
+    <div class="film-grain" aria-hidden="true"></div>
+    <div class="film-bar top" aria-hidden="true"><span class="mono">SC 01 · Showcase</span><span class="mono tc">00:00:00:00</span><span class="mono rec"><i></i>REC</span></div>
+    <div class="film-title">
+      <span class="kicker mono">Một hệ thống · ba màn</span>
+      <h2 id="film-h">Từ kiến trúc đến vận hành</h2>
+    </div>
+    <div class="film-labels" aria-hidden="true"></div>
+    <div class="chapters">
+      <article class="chapter">
+        <span class="ch-no" aria-hidden="true">01</span>
+        <h3><span class="mono">Màn I</span>Kiến trúc</h3>
+        <p class="ch-line">Vẽ đúng trước khi xây.</p>
+        <ol class="ch-list mono"><li>Thiết bị · Người dùng</li><li>Tích hợp</li><li>API</li><li>Nghiệp vụ</li><li>Dữ liệu</li></ol>
+      </article>
+      <article class="chapter">
+        <span class="ch-no" aria-hidden="true">02</span>
+        <h3><span class="mono">Màn II</span>Tích hợp</h3>
+        <p class="ch-line">Mọi thiết bị nói chung một ngôn ngữ.</p>
+        <ol class="ch-list mono"><li>MQTT · cảm biến</li><li>SignalR · real-time</li><li>Webhook · REST</li><li>Zalo OA · ZNS</li></ol>
+      </article>
+      <article class="chapter">
+        <span class="ch-no" aria-hidden="true">03</span>
+        <h3><span class="mono">Màn III</span>Vận hành</h3>
+        <p class="ch-line">Hệ thống chạy, người dùng không phải nghĩ.</p>
+        <ol class="ch-list mono"><li>Giám sát real-time</li><li>Cảnh báo sớm</li><li>Tự in lại khi mất mạng</li><li>Bàn giao · đào tạo</li></ol>
+      </article>
+    </div>
+    <div class="film-bar bottom" aria-hidden="true">
+      <ol class="strip"><li>I · Kiến trúc</li><li>II · Tích hợp</li><li>III · Vận hành</li></ol>
+      <span class="strip-bar"><i></i></span>
+    </div>
+  </div>
+</section>
+
+<!-- 03 · CASE FILES — moment 1: pinned track with focus pull (depth of field) ─── -->
+<section class="cases" id="du-an" aria-labelledby="cases-h">
+  <div class="cases-in">
+    <div class="wrap cases-head">
+      <div><span class="kicker mono">Bài toán → Giải pháp → Giá trị</span><h2 id="cases-h">Mười bản vẽ dự án</h2></div>
+      <p class="also mono">Thêm: ứng dụng AI. Kể chi tiết khi gặp.</p>
+    </div>
+    <div class="track">
+
+      <article class="sheet" id="sheet-01" aria-labelledby="s1">
+        <div class="sheet-art">
+          <svg class="dw" viewBox="0 0 520 380" role="img" aria-label="Sơ đồ: cảm biến gửi dữ liệu qua MQTT tới worker .NET và biểu đồ có ngưỡng cảnh báo">
+            <circle class="w1 ln" cx="44" cy="80" r="11"/><circle class="w1 ln" cx="44" cy="190" r="11"/><circle class="w1 ln" cx="44" cy="300" r="11"/>
+            <path class="w3 ln" d="M24 64 A24 24 0 0 0 24 96 M24 174 A24 24 0 0 0 24 206 M24 284 A24 24 0 0 0 24 316"/>
+            <path class="w2 ln" d="M56 80 C110 80 110 180 138 186 M56 190 H136 M56 300 C110 300 110 200 138 194"/>
+            <path class="pulse" pathLength="100" d="M56 80 C110 80 110 180 138 186"/><path class="pulse p3" pathLength="100" d="M56 190 H136"/><path class="pulse p5" pathLength="100" d="M56 300 C110 300 110 200 138 194"/>
+            <path class="w1 ln paperfill" d="M170 156 L199 173 V207 L170 224 L141 207 V173 Z"/>
+            <text class="lb" x="170" y="194" text-anchor="middle">MQTT</text>
+            <path class="w2 ln" d="M200 190 H244" marker-end="url(#arr)"/>
+            <rect class="w1 ln" x="246" y="160" width="104" height="60" rx="3"/>
+            <text class="lb" x="298" y="186" text-anchor="middle">WORKER</text><text class="lb t-dim" x="298" y="204" text-anchor="middle">.NET</text>
+            <path class="w2 ln" d="M350 190 H376" marker-end="url(#arr)"/>
+            <rect class="w1 ln" x="378" y="70" width="128" height="240" rx="3"/>
+            <path class="w3 ln" d="M392 290 H494 M392 290 V86"/>
+            <path class="hid" d="M392 150 H494"/><text class="lb t-dim" x="494" y="142" text-anchor="end">NGƯỠNG</text>
+            <path class="w2 wave" pathLength="112" d="M392 240 C402 220 410 260 420 236 S436 200 446 230 S460 130 470 168 S484 250 494 226"/>
+            <path class="w2 blink" d="M470 112 L480 130 H460 Z"/>
+            <text class="lb t-h" x="298" y="356" text-anchor="middle">cảnh báo trước khi máy dừng</text>
+          </svg>
+        </div>
+        <div class="sheet-notes">
+          <p class="sheet-no mono"><span>Sheet 01 / 10</span><span>IoT</span></p>
+          <h3 id="s1">IoT Smart Monitor</h3>
+          <dl class="flow">
+            <div><dt>1</dt><dd><span class="lab">Bài toán</span><br>Máy chạy 24/7, chỉ biết hỏng khi dây chuyền đã dừng.</dd></div>
+            <div><dt>2</dt><dd><span class="lab">Giải pháp</span><br>Cảm biến → MQTT → worker .NET xét ngưỡng → SignalR đẩy dashboard thời gian thực.</dd></div>
+            <div><dt>3</dt><dd><span class="lab">Giá trị</span><br>Cảnh báo sớm; vận hành nhìn bằng dữ liệu thay vì phỏng đoán.</dd></div>
+          </dl>
+          <ul class="parts"><li>.NET</li><li>MQTT</li><li>SignalR</li><li>PostgreSQL</li></ul>
+        </div>
+      </article>
+
+      <article class="sheet" id="sheet-02" aria-labelledby="s2">
+        <div class="sheet-art">
+          <svg class="dw" viewBox="0 0 520 380" role="img" aria-label="Sơ đồ: máy chấm công đồng bộ về rule engine theo ca, ra bảng công và bảng lương">
+            <rect class="w1 ln" x="24" y="112" width="84" height="120" rx="6"/>
+            <rect class="w3 ln" x="36" y="124" width="60" height="30"/>
+            <path class="w2 ln" d="M52 196 A14 14 0 0 1 80 196 M46 200 A20 20 0 0 1 86 200 M58 196 A8 8 0 0 1 74 196 M66 196 V214"/>
+            <path class="w2 ln" d="M108 172 H146"/>
+            <path class="pulse" pathLength="100" d="M108 172 H146"/>
+            <circle class="w1 ln" cx="170" cy="172" r="22"/>
+            <path class="w2 spin" d="M160 164 A12 12 0 0 1 182 168 M180 180 A12 12 0 0 1 158 176" marker-end="url(#arr)"/>
+            <text class="lb t-dim" x="170" y="214" text-anchor="middle">SYNC</text>
+            <path class="w2 ln" d="M192 172 H222" marker-end="url(#arr)"/>
+            <rect class="w1 ln" x="224" y="138" width="112" height="68" rx="3"/>
+            <text class="lb" x="280" y="166" text-anchor="middle">RULE ENGINE</text><text class="lb t-dim" x="280" y="186" text-anchor="middle">CA · TĂNG CA</text>
+            <path class="w2 ln" d="M336 160 C350 160 352 110 366 110" marker-end="url(#arr)"/>
+            <g class="cal">
+              <rect class="w2 ln" x="368" y="52" width="140" height="100"/>
+              <path class="w3 ln" d="M388 52 V152 M408 52 V152 M428 52 V152 M448 52 V152 M468 52 V152 M488 52 V152 M368 72 H508 M368 92 H508 M368 112 H508 M368 132 H508"/>
+              <rect class="hatch" x="368" y="72" width="20" height="20"/><rect class="hatch" x="408" y="92" width="20" height="20"/><rect class="hatch" x="448" y="72" width="20" height="20"/><rect class="hatch" x="388" y="112" width="20" height="20"/><rect class="hatch" x="468" y="112" width="20" height="20"/><rect class="hatch" x="428" y="132" width="20" height="20"/>
+              <rect class="colscan" x="368" y="52" width="20" height="100" fill="rgba(232,241,250,.14)" stroke="none"/>
+            </g>
+            <text class="lb t-dim" x="438" y="172" text-anchor="middle">BẢNG CÔNG</text>
+            <circle class="w1 ln" cx="438" cy="272" r="44"/>
+            <path class="w3 ln" d="M438 232 V240 M438 304 V312 M398 272 H406 M470 272 H478"/>
+            <path class="w2" d="M438 272 L454 262"/>
+            <path class="w2 clockhand" style="transform-origin:438px 272px" d="M438 272 V240"/>
+            <path class="w2 ln" d="M280 206 V252" marker-end="url(#arr)"/>
+            <path class="w1 ln" d="M250 254 H298 L314 270 V326 H250 Z M298 254 V270 H314"/>
+            <path class="w3 ln" d="M260 284 H302 M260 296 H302 M260 308 H290"/>
+            <text class="lb t-h" x="200" y="360" text-anchor="middle">chốt công, xuất bảng lương</text>
+          </svg>
+        </div>
+        <div class="sheet-notes">
+          <p class="sheet-no mono"><span>Sheet 02 / 10</span><span>HR · Ops</span></p>
+          <h3 id="s2">Hệ thống chấm công</h3>
+          <dl class="flow">
+            <div><dt>1</dt><dd><span class="lab">Bài toán</span><br>Nhiều ca, nhiều chi nhánh; cuối tháng tổng hợp công bằng tay.</dd></div>
+            <div><dt>2</dt><dd><span class="lab">Giải pháp</span><br>Đồng bộ máy chấm công về server, rule engine theo ca và tăng ca, xuất thẳng bảng lương.</dd></div>
+            <div><dt>3</dt><dd><span class="lab">Giá trị</span><br>Chốt công nhanh, ít tranh cãi, từng con số truy vết được.</dd></div>
+          </dl>
+          <ul class="parts"><li>ASP.NET Core</li><li>SQL Server</li><li>Background jobs</li><li>Excel export</li></ul>
+        </div>
+      </article>
+
+      <article class="sheet" id="sheet-03" aria-labelledby="s3">
+        <div class="sheet-art">
+          <svg class="dw" viewBox="0 0 520 380" role="img" aria-label="Sơ đồ: Zalo Mini App trên điện thoại gọi API .NET, gửi tin qua Zalo OA">
+            <rect class="w1 ln" x="40" y="24" width="160" height="316" rx="22"/>
+            <path class="w3 ln" d="M100 40 H140"/>
+            <rect class="w2 ln" x="56" y="58" width="128" height="34" rx="3"/>
+            <rect class="w2 ln" x="56" y="104" width="60" height="60" rx="3"/><rect class="w2 ln" x="124" y="104" width="60" height="60" rx="3"/>
+            <rect class="w2 ln" x="56" y="172" width="60" height="60" rx="3"/><rect class="w2 ln" x="124" y="172" width="60" height="60" rx="3"/>
+            <rect class="hatch" x="124" y="104" width="60" height="60"/>
+            <rect class="w1 ln" x="56" y="268" width="128" height="40" rx="20"/>
+            <circle class="w2 ripple" cx="120" cy="288" r="16"/>
+            <text class="lb" x="120" y="292" text-anchor="middle">ĐẶT NGAY</text>
+            <path class="w2 ln" d="M200 230 C240 230 240 236 262 236" marker-end="url(#arr)"/>
+            <path class="pulse p2" pathLength="100" d="M200 230 C240 230 240 236 262 236"/>
+            <rect class="w1 ln" x="264" y="204" width="120" height="66" rx="3"/>
+            <text class="lb" x="324" y="232" text-anchor="middle">API · .NET</text><text class="lb t-dim" x="324" y="252" text-anchor="middle">DÙNG CHUNG LÕI</text>
+            <path class="w2 ln" d="M384 237 H424" marker-end="url(#arr)"/>
+            <ellipse class="w1 ln" cx="462" cy="210" rx="34" ry="10"/><path class="w1 ln" d="M428 210 V266 A34 10 0 0 0 496 266 V210"/>
+            <path class="hid" d="M324 204 V140"/>
+            <path class="w1 ln" d="M250 70 H420 A10 10 0 0 1 430 80 V124 A10 10 0 0 1 420 134 H290 L274 148 L278 134 H260 A10 10 0 0 1 250 124 V80 A10 10 0 0 1 260 70 Z"/>
+            <path class="w3 ln" d="M266 92 H410 M266 108 H380"/>
+            <text class="lb t-dim" x="340" y="60" text-anchor="middle">ZALO OA · ZNS</text>
+            <text class="lb t-h" x="350" y="330" text-anchor="middle">khách ở đâu, app ở đó</text>
+          </svg>
+        </div>
+        <div class="sheet-notes">
+          <p class="sheet-no mono"><span>Sheet 03 / 10</span><span>Mobile</span></p>
+          <h3 id="s3">Zalo Mini App</h3>
+          <dl class="flow">
+            <div><dt>1</dt><dd><span class="lab">Bài toán</span><br>Khách hàng sống trên Zalo, không muốn cài thêm một app nữa.</dd></div>
+            <div><dt>2</dt><dd><span class="lab">Giải pháp</span><br>Mini App + Zalo OA, đăng nhập một chạm, gọi chung API .NET với hệ thống lõi.</dd></div>
+            <div><dt>3</dt><dd><span class="lab">Giá trị</span><br>Chạm tới khách ngay trong kênh họ mở mỗi ngày.</dd></div>
+          </dl>
+          <ul class="parts"><li>Zalo Mini App</li><li>React</li><li>Zalo OA · ZNS</li><li>ASP.NET Core</li></ul>
+        </div>
+      </article>
+
+      <article class="sheet" id="sheet-04" aria-labelledby="s4">
+        <div class="sheet-art">
+          <svg class="dw" viewBox="0 0 520 380" role="img" aria-label="Sơ đồ: máy trong nhà máy gắn mã QR, quét ra phiếu công việc và lịch sử bảo trì">
+            <rect class="w1 ln" x="24" y="160" width="220" height="130" rx="3"/>
+            <path class="w2 ln" d="M24 290 H244 M40 290 V316 H228 V290"/>
+            <rect class="hatch" x="40" y="292" width="188" height="22"/>
+            <g class="spin"><circle class="w1" cx="92" cy="225" r="34"/><circle class="w2" cx="92" cy="225" r="10"/>
+              <path class="w2" d="M92 185 V193 M92 257 V265 M52 225 H60 M124 225 H132 M64 197 L70 203 M114 247 L120 253 M64 253 L70 247 M114 203 L120 197"/></g>
+            <path class="cl" d="M92 140 V310 M40 225 H150"/>
+            <rect class="w1 ln paperfill" x="164" y="184" width="62" height="62"/>
+            <rect class="w2 ln" x="170" y="190" width="14" height="14"/><rect class="w2 ln" x="206" y="190" width="14" height="14"/><rect class="w2 ln" x="170" y="226" width="14" height="14"/>
+            <path class="w2 ln" d="M192 192 h6 v6 h-6z M190 210 h6 v6 h-6z M204 214 h6 v6 h-6z M212 226 h6 v6 h-6z M196 228 h6 v6 h-6z"/>
+            <path class="w1 scan" d="M158 190 H232" stroke-opacity=".9"/>
+            <path class="w2 ln" d="M226 200 C270 200 260 110 300 110" marker-end="url(#arr)"/>
+            <path class="pulse p3" pathLength="100" d="M226 200 C270 200 260 110 300 110"/>
+            <rect class="w2 ln paperfill" x="318" y="48" width="170" height="112" rx="3"/>
+            <rect class="w2 ln paperfill" x="310" y="58" width="170" height="112" rx="3"/>
+            <rect class="w1 ln paperfill" x="302" y="68" width="170" height="112" rx="3"/>
+            <path class="w3 ln" d="M318 96 H456 M318 114 H430 M318 132 H448 M318 150 H400"/>
+            <text class="lb" x="318" y="86">PHIẾU #WO</text>
+            <path class="w2 ln" d="M300 270 H500"/>
+            <circle class="w2 ln paperfill" cx="310" cy="270" r="6"/><circle class="w2 ln paperfill" cx="356" cy="270" r="6"/><circle class="w2 ln paperfill" cx="402" cy="270" r="6"/><circle class="w2 ln paperfill" cx="448" cy="270" r="6"/><circle class="w2 blink" cx="494" cy="270" r="6"/>
+            <text class="lb t-dim" x="400" y="300" text-anchor="middle">LỊCH SỬ BẢO TRÌ</text>
+            <text class="lb t-h" x="134" y="352" text-anchor="middle">mỗi máy một hồ sơ</text>
+          </svg>
+        </div>
+        <div class="sheet-notes">
+          <p class="sheet-no mono"><span>Sheet 04 / 10</span><span>Nhà máy</span></p>
+          <h3 id="s4">QR bảo trì nhà máy</h3>
+          <dl class="flow">
+            <div><dt>1</dt><dd><span class="lab">Bài toán</span><br>Lịch sử sửa máy nằm trong sổ tay; máy hỏng, không ai nhớ lần sửa trước.</dd></div>
+            <div><dt>2</dt><dd><span class="lab">Giải pháp</span><br>Mỗi máy một mã QR: quét để xem hồ sơ, mở phiếu, ghi vật tư và ảnh hiện trường.</dd></div>
+            <div><dt>3</dt><dd><span class="lab">Giá trị</span><br>Lịch sử máy minh bạch; bảo trì theo kế hoạch thay vì chạy theo sự cố.</dd></div>
+          </dl>
+          <ul class="parts"><li>ASP.NET Core</li><li>PWA</li><li>QR</li><li>PostgreSQL</li></ul>
+        </div>
+      </article>
+
+      <article class="sheet" id="sheet-05" aria-labelledby="s5">
+        <div class="sheet-art">
+          <svg class="dw" viewBox="0 0 520 380" role="img" aria-label="Sơ đồ: máy POS gửi lệnh in lên hàng đợi cloud, agent cục bộ nhận qua SignalR và in ra bếp">
+            <rect class="w1 ln" x="24" y="96" width="132" height="92" rx="4"/>
+            <rect class="w3 ln" x="36" y="108" width="108" height="68"/>
+            <path class="w3 ln" d="M46 122 H120 M46 136 H100 M46 150 H112"/>
+            <path class="w2 ln" d="M90 188 V214 M56 214 H124"/>
+            <path class="w2 ln" d="M156 130 C190 130 190 92 214 92" marker-end="url(#arr)"/>
+            <path class="pulse" pathLength="100" d="M156 130 C190 130 190 92 214 92"/>
+            <path class="w1 ln" d="M232 112 H330 A26 26 0 0 0 322 62 A34 34 0 0 0 258 56 A24 24 0 0 0 232 112 Z"/>
+            <text class="lb" x="282" y="96" text-anchor="middle">QUEUE</text>
+            <path class="w2 ln" d="M282 112 V160" marker-end="url(#arr)"/>
+            <path class="pulse p3" pathLength="100" d="M282 112 V160"/>
+            <rect class="w1 ln" x="232" y="162" width="100" height="56" rx="3"/>
+            <text class="lb" x="282" y="186" text-anchor="middle">AGENT</text><text class="lb t-dim" x="282" y="204" text-anchor="middle">SIGNALR</text>
+            <path class="hid" d="M226 236 A60 26 0 1 0 338 236" marker-end="url(#arr)"/>
+            <text class="lb t-dim" x="282" y="282" text-anchor="middle">MẤT MẠNG → IN LẠI</text>
+            <path class="w2 ln" d="M332 190 C372 190 372 250 386 250" marker-end="url(#arr)"/>
+            <path class="pulse p5" pathLength="100" d="M332 190 C372 190 372 250 386 250"/>
+            <g clip-path="url(#printclip)"><g class="paperout">
+              <path class="w2 paperfill" d="M408 238 V160 L414 154 L420 160 L426 154 L432 160 L438 154 L444 160 L450 154 L456 160 L462 154 L468 160 L474 154 L480 160 V238"/>
+              <path class="w3" d="M418 176 H470 M418 190 H458 M418 204 H466 M418 218 H448"/>
+            </g></g>
+            <rect class="w1 ln paperfill" x="390" y="238" width="108" height="64" rx="4"/>
+            <path class="w2 ln" d="M402 238 H486 M404 290 H426"/>
+            <text class="lb t-dim" x="444" y="322" text-anchor="middle">BẾP</text>
+            <text class="lb t-h" x="120" y="300" text-anchor="middle">không rơi đơn nào</text>
+          </svg>
+        </div>
+        <div class="sheet-notes">
+          <p class="sheet-no mono"><span>Sheet 05 / 10</span><span>Retail · F&amp;B</span></p>
+          <h3 id="s5">POS &amp; in từ xa</h3>
+          <dl class="flow">
+            <div><dt>1</dt><dd><span class="lab">Bài toán</span><br>Đơn từ nhiều kênh; quầy và bếp in lệch nhau, rớt mạng là mất đơn.</dd></div>
+            <div><dt>2</dt><dd><span class="lab">Giải pháp</span><br>Hàng đợi in trên cloud, agent cục bộ nhận lệnh qua SignalR, tự in lại khi có mạng.</dd></div>
+            <div><dt>3</dt><dd><span class="lab">Giá trị</span><br>Không rơi đơn; quầy và bếp chạy cùng một nhịp.</dd></div>
+          </dl>
+          <ul class="parts"><li>.NET</li><li>SignalR</li><li>ESC/POS</li><li>Windows Service</li></ul>
+        </div>
+      </article>
+
+      <article class="sheet" id="sheet-06" aria-labelledby="s6">
+        <div class="sheet-art">
+          <svg class="dw" viewBox="0 0 520 380" role="img" aria-label="Sơ đồ: các phòng của homestay đồng bộ vào lịch phòng dạng timeline">
+            <path class="w1 ln" d="M30 150 L125 78 L220 150 V302 H30 Z"/><path class="w3 ln" d="M30 150 H220"/>
+            <rect class="w2 ln" x="46" y="166" width="74" height="56"/><rect class="w2 ln" x="130" y="166" width="74" height="56"/>
+            <rect class="w2 ln" x="46" y="232" width="74" height="56"/><rect class="w2 ln" x="130" y="232" width="74" height="56"/>
+            <rect class="hatch" x="46" y="166" width="74" height="56"/><rect class="hatch" x="130" y="232" width="74" height="56"/>
+            <text class="lb" x="83" y="198" text-anchor="middle">101</text><text class="lb" x="167" y="198" text-anchor="middle">102</text>
+            <text class="lb" x="83" y="264" text-anchor="middle">201</text><text class="lb" x="167" y="264" text-anchor="middle">202</text>
+            <path class="w2 ln" d="M220 226 H256" marker-end="url(#arr)"/><path class="pulse" pathLength="100" d="M220 226 H256"/>
+            <text class="lb t-dim" x="380" y="72" text-anchor="middle">LỊCH PHÒNG</text>
+            <rect class="w1 ln" x="260" y="84" width="244" height="216" rx="3"/>
+            <path class="w3 ln" d="M260 112 H504 M295 84 V300 M330 84 V300 M365 84 V300 M400 84 V300 M435 84 V300 M470 84 V300 M260 160 H504 M260 208 H504 M260 256 H504"/>
+            <rect class="w2 ln paperfill" x="268" y="122" width="96" height="28" rx="3"/><rect class="w2 ln paperfill" x="372" y="122" width="62" height="28" rx="3"/>
+            <rect class="w2 ln paperfill" x="300" y="170" width="128" height="28" rx="3"/>
+            <rect class="w2 ln paperfill" x="268" y="218" width="58" height="28" rx="3"/><rect class="w2 ln paperfill blink" x="336" y="218" width="160" height="28" rx="3"/>
+            <rect class="w2 ln paperfill" x="404" y="266" width="92" height="28" rx="3"/>
+            <rect class="colscan" x="260" y="112" width="20" height="188" fill="rgba(232,241,250,.12)" stroke="none"/>
+            <text class="lb t-h" x="262" y="350" text-anchor="middle">nhìn một màn hình là biết phòng trống</text>
+          </svg>
+        </div>
+        <div class="sheet-notes">
+          <p class="sheet-no mono"><span>Sheet 06 / 10</span><span>Lưu trú</span></p>
+          <h3 id="s6">Quản lý homestay</h3>
+          <dl class="flow">
+            <div><dt>1</dt><dd><span class="lab">Bài toán</span><br>Phòng, lịch, khách và thu chi nằm rải trong sổ tay, chat và nhiều kênh đặt phòng.</dd></div>
+            <div><dt>2</dt><dd><span class="lab">Giải pháp</span><br>Lịch phòng dạng timeline, check-in/check-out, lịch dọn phòng, thu chi theo từng phòng; một màn hình cho chủ nhà.</dd></div>
+            <div><dt>3</dt><dd><span class="lab">Giá trị</span><br>Biết phòng trống ngay, không trùng lịch, chốt doanh thu mỗi ngày.</dd></div>
+          </dl>
+          <ul class="parts"><li>ASP.NET Core</li><li>PostgreSQL</li><li>React</li><li>Zalo ZNS</li></ul>
+        </div>
+      </article>
+
+      <article class="sheet" id="sheet-07" aria-labelledby="s7">
+        <div class="sheet-art">
+          <svg class="dw" viewBox="0 0 520 380" role="img" aria-label="Sơ đồ: khách chọn khung giờ trống, hệ thống giữ chỗ, xác nhận và nhắc lịch">
+            <rect class="w1 ln" x="28" y="56" width="206" height="268" rx="8"/><path class="w3 ln" d="M28 84 H234"/>
+            <circle class="w3 ln" cx="44" cy="70" r="4"/><circle class="w3 ln" cx="58" cy="70" r="4"/><circle class="w3 ln" cx="72" cy="70" r="4"/>
+            <text class="lb t-dim" x="131" y="108" text-anchor="middle">CHỌN GIỜ</text>
+            <rect class="w2 ln" x="44" y="124" width="52" height="28" rx="3"/><rect class="hatch" x="105" y="124" width="52" height="28"/><rect class="w2 ln" x="105" y="124" width="52" height="28" rx="3"/><rect class="w2 ln" x="166" y="124" width="52" height="28" rx="3"/>
+            <rect class="w2 ln" x="44" y="164" width="52" height="28" rx="3"/><rect class="w2 ln" x="105" y="164" width="52" height="28" rx="3"/><rect class="hatch" x="166" y="164" width="52" height="28"/><rect class="w2 ln" x="166" y="164" width="52" height="28" rx="3"/>
+            <rect class="hatch" x="44" y="204" width="52" height="28"/><rect class="w2 ln" x="44" y="204" width="52" height="28" rx="3"/><rect class="w1 ln paperfill blink" x="105" y="204" width="52" height="28" rx="3"/><rect class="w2 ln" x="166" y="204" width="52" height="28" rx="3"/>
+            <rect class="w2 ln" x="44" y="244" width="52" height="28" rx="3"/><rect class="w2 ln" x="105" y="244" width="52" height="28" rx="3"/><rect class="w2 ln" x="166" y="244" width="52" height="28" rx="3"/>
+            <path class="w2 ln" d="M157 218 C210 218 230 190 264 190" marker-end="url(#arr)"/><path class="pulse p3" pathLength="100" d="M157 218 C210 218 230 190 264 190"/>
+            <circle class="w1 ln paperfill" cx="290" cy="190" r="24"/><path class="w2 ln" d="M281 188 V182 A9 9 0 0 1 299 182 V188 M278 188 H302 V202 H278 Z"/>
+            <text class="lb t-dim" x="290" y="234" text-anchor="middle">GIỮ CHỖ</text>
+            <path class="w2 ln" d="M314 190 H346" marker-end="url(#arr)"/>
+            <path class="w1 ln" d="M350 128 H500 V168 A12 12 0 0 0 500 192 V252 H350 V192 A12 12 0 0 0 350 168 Z"/><path class="hid" d="M362 180 H488"/>
+            <text class="lb" x="425" y="152" text-anchor="middle">XÁC NHẬN</text><path class="w2 ln" d="M402 220 L418 234 L450 206"/>
+            <circle class="w2 ripple" cx="425" cy="306" r="18"/><path class="w2 ln" d="M413 314 V302 A12 12 0 0 1 437 302 V314 Z M421 318 H429"/>
+            <path class="w2 ln" d="M425 252 V282" marker-end="url(#arr)"/>
+            <text class="lb t-h" x="200" y="356" text-anchor="middle">nhận đặt 24/7, tự nhắc lịch</text>
+          </svg>
+        </div>
+        <div class="sheet-notes">
+          <p class="sheet-no mono"><span>Sheet 07 / 10</span><span>Đặt lịch</span></p>
+          <h3 id="s7">Booking online</h3>
+          <dl class="flow">
+            <div><dt>1</dt><dd><span class="lab">Bài toán</span><br>Khách gọi điện đặt lịch, dễ trùng giờ, quên hẹn, nhân viên ghi tay.</dd></div>
+            <div><dt>2</dt><dd><span class="lab">Giải pháp</span><br>Trang đặt lịch theo khung giờ trống, khoá giữ chỗ, đặt cọc online, nhắc lịch tự động qua Zalo.</dd></div>
+            <div><dt>3</dt><dd><span class="lab">Giá trị</span><br>Nhận đặt 24/7, ít bỏ hẹn, lịch nhân viên luôn khớp.</dd></div>
+          </dl>
+          <ul class="parts"><li>.NET</li><li>Redis lock</li><li>Cổng thanh toán</li><li>ZNS</li></ul>
+        </div>
+      </article>
+
+      <article class="sheet" id="sheet-08" aria-labelledby="s8">
+        <div class="sheet-art">
+          <svg class="dw" viewBox="0 0 520 380" role="img" aria-label="Sơ đồ: đơn đi từ kho qua các điểm giao, tài xế cập nhật trạng thái trên app">
+            <path class="w3 ln" d="M20 250 C120 240 180 330 300 320 S440 260 510 280 M60 40 C90 140 60 220 110 360 M250 30 C230 120 300 200 260 360 M380 30 C420 110 380 200 460 360"/>
+            <path class="w1 ln" d="M52 300 C120 300 130 206 200 210 S300 126 360 150 S452 90 482 72"/>
+            <path class="pulse" pathLength="100" d="M52 300 C120 300 130 206 200 210 S300 126 360 150 S452 90 482 72"/><path class="pulse p3" pathLength="100" d="M52 300 C120 300 130 206 200 210 S300 126 360 150 S452 90 482 72"/>
+            <rect class="w1 ln paperfill" x="30" y="282" width="44" height="36" rx="3"/><text class="lb" x="52" y="305" text-anchor="middle">KHO</text>
+            <circle class="w1 ln paperfill" cx="200" cy="210" r="11"/><circle class="w1 ln paperfill" cx="360" cy="150" r="11"/><circle class="w1 ln paperfill" cx="482" cy="72" r="11"/>
+            <text class="lb" x="200" y="214" text-anchor="middle">A</text><text class="lb" x="360" y="154" text-anchor="middle">B</text><text class="lb" x="482" y="76" text-anchor="middle">C</text>
+            <rect class="w1 ln" x="30" y="56" width="168" height="54" rx="3"/><text class="lb t-dim" x="114" y="78" text-anchor="middle">MÃ VẬN ĐƠN</text><path class="w3 ln" d="M50 92 H178"/>
+            <rect class="w1 ln" x="394" y="196" width="104" height="150" rx="12"/><path class="w3 ln" d="M430 208 H462"/>
+            <path class="w2 ln" d="M408 236 L414 242 L424 230"/><text class="lb" x="432" y="241">ĐÃ LẤY</text>
+            <path class="w2 ln" d="M408 266 L414 272 L424 260"/><text class="lb" x="432" y="271">ĐANG GIAO</text>
+            <circle class="w2 ln blink" cx="416" cy="298" r="5"/><text class="lb t-dim" x="432" y="302">ĐÃ GIAO</text>
+            <path class="hid" d="M360 162 C370 200 380 230 394 250"/>
+            <text class="lb t-h" x="220" y="364" text-anchor="middle">khách tự tra hàng đang ở đâu</text>
+          </svg>
+        </div>
+        <div class="sheet-notes">
+          <p class="sheet-no mono"><span>Sheet 08 / 10</span><span>Vận tải</span></p>
+          <h3 id="s8">Quản lý logistics</h3>
+          <dl class="flow">
+            <div><dt>1</dt><dd><span class="lab">Bài toán</span><br>Điều phối đơn, xe, tài xế qua điện thoại; khách không biết hàng đang ở đâu.</dd></div>
+            <div><dt>2</dt><dd><span class="lab">Giải pháp</span><br>Điều phối đơn theo tuyến, app tài xế cập nhật trạng thái và vị trí, khách tra cứu bằng mã vận đơn.</dd></div>
+            <div><dt>3</dt><dd><span class="lab">Giá trị</span><br>Điều phối nhanh hơn, ít cuộc gọi hỏi hàng, đối soát COD rõ ràng.</dd></div>
+          </dl>
+          <ul class="parts"><li>ASP.NET Core</li><li>SignalR</li><li>Bản đồ</li><li>PostgreSQL</li></ul>
+        </div>
+      </article>
+
+      <article class="sheet" id="sheet-09" aria-labelledby="s9">
+        <div class="sheet-art">
+          <svg class="dw" viewBox="0 0 520 380" role="img" aria-label="Sơ đồ: tin nhắn Zalo OA qua webhook tới bot, bot tra dữ liệu hoặc chuyển cho nhân viên">
+            <rect class="w1 ln" x="28" y="44" width="200" height="290" rx="10"/><text class="lb t-dim" x="128" y="66" text-anchor="middle">ZALO OA</text><path class="w3 ln" d="M28 78 H228"/>
+            <rect class="w2 ln" x="42" y="92" width="130" height="34" rx="14"/><path class="w3 ln" d="M56 109 H150"/>
+            <rect class="w2 ln paperfill" x="84" y="138" width="130" height="34" rx="14"/><path class="w3 ln" d="M98 155 H196"/>
+            <rect class="w2 ln" x="42" y="184" width="112" height="34" rx="14"/><path class="w3 ln" d="M56 201 H134"/>
+            <rect class="w2 ln paperfill" x="84" y="230" width="130" height="34" rx="14"/><path class="w3 ln" d="M98 247 H186"/>
+            <g class="blink"><circle class="w2" cx="58" cy="294" r="3"/><circle class="w2" cx="70" cy="294" r="3"/><circle class="w2" cx="82" cy="294" r="3"/></g>
+            <path class="w2 ln" d="M228 190 H300" marker-end="url(#arr)"/><path class="pulse" pathLength="100" d="M228 190 H300"/>
+            <text class="lb t-dim" x="264" y="180" text-anchor="middle">WEBHOOK</text>
+            <rect class="w1 ln paperfill" x="304" y="156" width="84" height="68" rx="14"/><path class="w2 ln" d="M346 156 V136"/><circle class="w2 ln" cx="346" cy="132" r="5"/>
+            <circle class="w2 blink" cx="330" cy="186" r="6"/><circle class="w2 blink" cx="362" cy="186" r="6"/><path class="w2 ln" d="M332 206 H360"/>
+            <text class="lb" x="346" y="246" text-anchor="middle">BOT</text>
+            <path class="w2 ln" d="M388 172 C420 172 420 108 446 104" marker-end="url(#arr)"/><path class="pulse p3" pathLength="100" d="M388 172 C420 172 420 108 446 104"/>
+            <ellipse class="w1 ln" cx="474" cy="70" rx="28" ry="9"/><path class="w1 ln" d="M446 70 V116 A28 9 0 0 0 502 116 V70"/><text class="lb t-dim" x="474" y="140" text-anchor="middle">ĐƠN · LỊCH</text>
+            <path class="hid" d="M388 208 C420 208 420 280 446 286" marker-end="url(#arr)"/>
+            <circle class="w1 ln" cx="474" cy="270" r="12"/><path class="w1 ln" d="M450 316 A24 22 0 0 1 498 316"/><text class="lb t-dim" x="474" y="338" text-anchor="middle">NHÂN VIÊN</text>
+            <text class="lb t-h" x="190" y="364" text-anchor="middle">trả lời ngay, ca khó chuyển người</text>
+          </svg>
+        </div>
+        <div class="sheet-notes">
+          <p class="sheet-no mono"><span>Sheet 09 / 10</span><span>Chatbot</span></p>
+          <h3 id="s9">Zalo bot</h3>
+          <dl class="flow">
+            <div><dt>1</dt><dd><span class="lab">Bài toán</span><br>Zalo OA nhận rất nhiều câu hỏi lặp lại; nhân viên trả lời không kịp, khách chờ lâu.</dd></div>
+            <div><dt>2</dt><dd><span class="lab">Giải pháp</span><br>Bot trên Zalo OA trả lời theo kịch bản và tra dữ liệu thật (đơn, lịch, bảo hành), chuyển cho người khi cần.</dd></div>
+            <div><dt>3</dt><dd><span class="lab">Giá trị</span><br>Khách được trả lời ngay; nhân viên chỉ xử lý ca khó.</dd></div>
+          </dl>
+          <ul class="parts"><li>Zalo OA API</li><li>Webhook</li><li>.NET</li><li>AI</li></ul>
+        </div>
+      </article>
+
+      <article class="sheet" id="sheet-10" aria-labelledby="s10">
+        <div class="sheet-art">
+          <svg class="dw" viewBox="0 0 520 380" role="img" aria-label="Sơ đồ: CV từ nhiều nguồn được đọc tự động rồi vào bảng tuyển dụng theo từng bước">
+            <path class="w1 ln" d="M44 96 H112 L128 112 V196 H44 Z M112 96 V112 H128"/><path class="w2 ln" d="M34 86 V206 H118"/><path class="w3 ln" d="M24 76 V216 H108"/>
+            <path class="w3 ln" d="M56 132 H116 M56 148 H116 M56 164 H100"/>
+            <text class="lb t-dim" x="76" y="238" text-anchor="middle">EMAIL · FORM · ZALO</text>
+            <path class="w2 ln" d="M128 150 H160" marker-end="url(#arr)"/><path class="pulse" pathLength="100" d="M128 150 H160"/>
+            <rect class="w1 ln paperfill" x="164" y="118" width="80" height="64" rx="3"/><text class="lb" x="204" y="146" text-anchor="middle">ĐỌC CV</text>
+            <path class="w2 spin" d="M196 158 A9 9 0 0 1 212 162 M211 170 A9 9 0 0 1 195 166" marker-end="url(#arr)"/>
+            <path class="w2 ln" d="M244 150 H272" marker-end="url(#arr)"/>
+            <rect class="w1 ln" x="276" y="60" width="232" height="250" rx="3"/><path class="w3 ln" d="M276 90 H508 M334 60 V310 M392 60 V310 M450 60 V310"/>
+            <text class="lb t-dim" x="305" y="80" text-anchor="middle">NHẬN</text><text class="lb t-dim" x="363" y="80" text-anchor="middle">LỌC</text><text class="lb t-dim" x="421" y="80" text-anchor="middle">P.VẤN</text><text class="lb t-dim" x="479" y="80" text-anchor="middle">OFFER</text>
+            <rect class="w2 ln" x="284" y="102" width="42" height="26" rx="2"/><rect class="w2 ln" x="284" y="136" width="42" height="26" rx="2"/><rect class="w2 ln" x="284" y="170" width="42" height="26" rx="2"/><rect class="w2 ln" x="284" y="204" width="42" height="26" rx="2"/>
+            <rect class="w2 ln" x="342" y="102" width="42" height="26" rx="2"/><rect class="w2 ln paperfill scan" x="342" y="136" width="42" height="26" rx="2"/>
+            <rect class="w2 ln" x="400" y="102" width="42" height="26" rx="2"/>
+            <rect class="w1 ln paperfill" x="458" y="102" width="42" height="26" rx="2"/><path class="w2 ln" d="M470 115 L476 121 L488 109"/>
+            <text class="lb t-h" x="260" y="356" text-anchor="middle">thấy cả phễu tuyển dụng, không sót ai</text>
+          </svg>
+        </div>
+        <div class="sheet-notes">
+          <p class="sheet-no mono"><span>Sheet 10 / 10</span><span>Tuyển dụng</span></p>
+          <h3 id="s10">Quản lý CV</h3>
+          <dl class="flow">
+            <div><dt>1</dt><dd><span class="lab">Bài toán</span><br>CV về từ email, form, Zalo; lọc và hẹn phỏng vấn làm thủ công, dễ sót người.</dd></div>
+            <div><dt>2</dt><dd><span class="lab">Giải pháp</span><br>Gom CV về một kho, đọc tự động thông tin chính, lọc theo tiêu chí, bảng tuyển dụng kéo thả theo từng bước.</dd></div>
+            <div><dt>3</dt><dd><span class="lab">Giá trị</span><br>HR thấy cả phễu tuyển dụng, không sót ứng viên.</dd></div>
+          </dl>
+          <ul class="parts"><li>.NET</li><li>AI đọc CV</li><li>PostgreSQL</li><li>React</li></ul>
+        </div>
+      </article>
+
+    </div>
+    <div class="ruler" aria-hidden="true"><ol><li>01</li><li>02</li><li>03</li><li>04</li><li>05</li><li>06</li><li>07</li><li>08</li><li>09</li><li>10</li></ol><span class="ruler-mark"></span></div>
+  </div>
+</section>
+
+<!-- 04 · CORE STACK ──────────────────────── -->
+<section class="section" id="nang-luc" aria-labelledby="bom-h">
+  <div class="wrap">
+    <div class="section-head">
+      <div><span class="kicker mono">Bill of materials</span><h2 id="bom-h">Bảng vật tư kỹ thuật</h2></div>
+      <p class="also mono">3 nhóm · 18 hạng mục</p>
+    </div>
+    <div class="bom">
+      <div class="bom-col">
+        <header><span aria-hidden="true">A</span><h3>Engineering</h3></header>
+        <ul>
+          <li><span class="no">A.01</span><span class="nm">C# · .NET</span><span class="ico"><img src="assets/icons/dotnet.svg" alt=".NET" width="30" height="30"></span></li>
+          <li><span class="no">A.02</span><span class="nm">ASP.NET Core · Web API</span><span class="ico"></span></li>
+          <li><span class="no">A.03</span><span class="nm">EF Core · LINQ</span><span class="ico"></span></li>
+          <li><span class="no">A.04</span><span class="nm">SQL Server · PostgreSQL</span><span class="ico"><img src="assets/icons/sql.svg" alt="SQL Server" width="30" height="30"><img src="assets/icons/postgres.svg" alt="PostgreSQL" width="30" height="30"></span></li>
+          <li><span class="no">A.05</span><span class="nm">React · TypeScript</span><span class="ico"><img src="assets/icons/react.svg" alt="React" width="30" height="30"><img src="assets/icons/typescript.svg" alt="TypeScript" width="30" height="30"></span></li>
+          <li><span class="no">A.06</span><span class="nm">Kiến trúc lớp · Clean code</span><span class="ico"></span></li>
+        </ul>
+      </div>
+      <div class="bom-col">
+        <header><span aria-hidden="true">B</span><h3>Integration &amp; Infra</h3></header>
+        <ul>
+          <li><span class="no">B.01</span><span class="nm">REST · Webhook</span><span class="ico"></span></li>
+          <li><span class="no">B.02</span><span class="nm">MQTT · IoT gateway</span><span class="ico"></span></li>
+          <li><span class="no">B.03</span><span class="nm">SignalR · real-time</span><span class="ico"></span></li>
+          <li><span class="no">B.04</span><span class="nm">Zalo OA · Mini App · ZNS</span><span class="ico"></span></li>
+          <li><span class="no">B.05</span><span class="nm">Redis · RabbitMQ</span><span class="ico"><img src="assets/icons/redis.svg" alt="Redis" width="30" height="30"><img src="assets/icons/rabbitmq.svg" alt="RabbitMQ" width="30" height="30"></span></li>
+          <li><span class="no">B.06</span><span class="nm">Docker · Nginx · CI/CD</span><span class="ico"><img src="assets/icons/docker.svg" alt="Docker" width="30" height="30"><img src="assets/icons/nginx.svg" alt="Nginx" width="30" height="30"><img src="assets/icons/github-actions.svg" alt="GitHub Actions" width="30" height="30"></span></li>
+        </ul>
+      </div>
+      <div class="bom-col">
+        <header><span aria-hidden="true">C</span><h3>Project &amp; Operations</h3></header>
+        <ul>
+          <li><span class="no">C.01</span><span class="nm">Phân tích nghiệp vụ · Spec</span><span class="ico"><img src="assets/icons/notion.svg" alt="Notion" width="30" height="30"></span></li>
+          <li><span class="no">C.02</span><span class="nm">Kiến trúc · Ước lượng</span><span class="ico"></span></li>
+          <li><span class="no">C.03</span><span class="nm">Scrum · Kanban</span><span class="ico"><img src="assets/icons/jira.svg" alt="Jira" width="30" height="30"><img src="assets/icons/trello.svg" alt="Trello" width="30" height="30"></span></li>
+          <li><span class="no">C.04</span><span class="nm">Luồng UI · Wireframe</span><span class="ico"><img src="assets/icons/figma.svg" alt="Figma" width="30" height="30"></span></li>
+          <li><span class="no">C.05</span><span class="nm">Triển khai · Đào tạo người dùng</span><span class="ico"></span></li>
+          <li><span class="no">C.06</span><span class="nm">Vận hành · Giám sát · Bàn giao</span><span class="ico"><img src="assets/icons/git.svg" alt="Git" width="30" height="30"></span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04b · ASSEMBLY — the BOM falls in, becomes parts, the car drives off ─── -->
+<section class="garage" id="lap-rap" aria-labelledby="garage-h">
+  <div class="garage-stage">
+    <canvas class="garage-gl" aria-hidden="true"></canvas>
+    <div class="garage-head wrap"><span class="kicker mono">Sheet 11 · Lắp ráp</span><h2 id="garage-h">Vật tư thành sản phẩm</h2></div>
+    <div class="garage-read wrap mono" aria-hidden="true"><span class="g-step">01 · Nhận vật tư</span><span class="g-count">00 / 14</span></div>
+  </div>
+</section>
+
+<!-- 05 · BEYOND CODE ─────────────────────── -->
+<section class="section" id="ngoai-code" aria-labelledby="notes-h">
+  <div class="wrap">
+    <div class="section-head">
+      <div><span class="kicker mono">General notes</span><h2 id="notes-h">Ngoài dòng code</h2></div>
+    </div>
+    <div class="notes">
+      <article class="note">
+        <svg class="dw" viewBox="0 0 240 150" aria-hidden="true">
+          <circle class="w1 ln" cx="70" cy="42" r="18"/><path class="w1 ln" d="M36 120 C36 84 104 84 104 120"/>
+          <circle class="w2 ln" cx="164" cy="60" r="13"/><path class="w2 ln" d="M140 120 C140 94 188 94 188 120"/>
+          <path class="hid" d="M96 50 C120 40 140 44 152 54" marker-end="url(#arr)"/>
+          <path class="w3 ln" d="M20 128 H220"/>
+        </svg>
+        <span class="mono">Note 1</span>
+        <h3>Mentor</h3>
+        <p class="hand">Kèm junior đọc code, đọc nghiệp vụ, rồi tự tin review code cho nhau.</p>
+      </article>
+      <article class="note">
+        <svg class="dw" viewBox="0 0 240 150" aria-hidden="true">
+          <rect class="w1 ln" x="14" y="22" width="58" height="40" rx="4"/><rect class="w1 ln" x="14" y="90" width="58" height="40" rx="4"/>
+          <rect class="w1 ln" x="96" y="54" width="58" height="44" rx="4"/><rect class="w1 ln" x="178" y="54" width="50" height="44" rx="4"/>
+          <path class="w2 ln" d="M72 42 C86 42 84 70 96 70 M72 110 C86 110 84 82 96 82 M154 76 H178"/>
+          <path class="pulse" pathLength="100" d="M72 42 C86 42 84 70 96 70"/><path class="pulse p3" pathLength="100" d="M72 110 C86 110 84 82 96 82"/><path class="pulse p2" pathLength="100" d="M154 76 H178"/>
+          <rect class="hatch" x="184" y="60" width="38" height="32"/>
+        </svg>
+        <span class="mono">Note 2</span>
+        <h3>AI Workflow &amp; Skill</h3>
+        <p class="hand">Dựng workflow AI và bộ skill cho agent, để việc lặp lại tự chạy.</p>
+      </article>
+      <article class="note">
+        <svg class="dw" viewBox="0 0 240 150" aria-hidden="true">
+          <rect class="w1 ln" x="40" y="18" width="160" height="96" rx="3"/>
+          <path class="w2 ln" d="M120 114 V138 M88 138 H152"/>
+          <path class="w2 ln" d="M58 96 L86 70 L112 82 L146 46 L176 58"/>
+          <path class="w3 ln" d="M58 36 H110 M58 48 H92"/>
+          <circle class="w2 blink" cx="146" cy="46" r="5"/>
+        </svg>
+        <span class="mono">Note 3</span>
+        <h3>Đào tạo</h3>
+        <p class="hand">Đào tạo người dùng và đội vận hành, để hệ thống được dùng thật.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 07 · PMEDIA SERVICES ─────────────────── -->
+<!-- marketing: the reel's time is remapped, ramping fast between slow-motion holds -->
+<section class="svc ramp" id="dich-vu" aria-labelledby="ramp-h">
+  <div class="ramp-stage">
+    <div class="wrap ramp-head">
+      <div><span class="kicker mono">PMedia · Dịch vụ 01 · Sheet 12</span><h2 id="ramp-h">Dịch vụ marketing</h2></div>
+      <p class="ramp-line">Nhanh ở chỗ cần nhanh, chậm lại đúng khoảnh khắc khách hàng dừng tay.</p>
+    </div>
+    <div class="reel">
+      <ol class="reel-strip">
+        <li class="frame"><span class="tcode mono">F01 · Chiến lược</span><span class="fno" aria-hidden="true">01</span><h3>Chiến lược</h3><p>Định vị, chân dung khách hàng, kế hoạch kênh.</p></li>
+        <li class="frame"><span class="tcode mono">F02 · Nội dung</span><span class="fno" aria-hidden="true">02</span><h3>Nội dung</h3><p>Bài viết, social, video ngắn theo một giọng thương hiệu.</p></li>
+        <li class="frame"><span class="tcode mono">F03 · Quảng cáo</span><span class="fno" aria-hidden="true">03</span><h3>Quảng cáo</h3><p>Meta, Google, TikTok; tối ưu theo chuyển đổi, không theo lượt xem.</p></li>
+        <li class="frame"><span class="tcode mono">F04 · SEO · GEO</span><span class="fno" aria-hidden="true">04</span><h3>SEO · GEO</h3><p>Lên top tìm kiếm và được các trợ lý AI trích dẫn.</p></li>
+        <li class="frame"><span class="tcode mono">F05 · Đo lường</span><span class="fno" aria-hidden="true">05</span><h3>Đo lường</h3><p>Dashboard, A/B test, báo cáo và tối ưu hằng tuần.</p></li>
+      </ol>
+    </div>
+    <div class="wrap ramp-tl" aria-hidden="true">
+      <div class="tl-read mono"><span>Speed ramp</span><b class="tl-speed">1.00×</b><span>Time remap</span><b class="tl-tc">00:00:00</b></div>
+      <div class="tl-box"><svg class="tl-graph" viewBox="0 0 1000 100" preserveAspectRatio="none"><path class="tl-fill"/><path class="tl-curve"/></svg><i class="tl-head"></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- virtual marketing room: a flat drawing projected onto a room; the camera leaves the projector and it turns 3D -->
+<section class="svc room" id="phong-ao" aria-labelledby="room-h">
+  <div class="room-stage">
+    <canvas class="room-gl" aria-hidden="true"></canvas>
+    <div class="wrap room-head">
+      <span class="kicker mono">PMedia · Dịch vụ 02 · Sheet 13</span><h2 id="room-h">Phòng marketing ảo</h2>
+      <p class="room-line">Một bản vẽ phẳng mở ra thành cả phòng marketing: đủ sáu vị trí, không phải tuyển.</p>
+    </div>
+    <ol class="wrap room-roles mono"><li>Chiến lược</li><li>Nội dung</li><li>Thiết kế</li><li>Quảng cáo</li><li>SEO</li><li>Đo lường</li></ol>
+  </div>
+</section>
+
+<!-- photo & video: a studio shoot through the viewfinder; film grain, liquify between shots, VHS tracking wipe out -->
+<section class="svc studio" id="quay-chup" aria-labelledby="studio-h">
+  <div class="studio-stage">
+    <canvas class="studio-gl" aria-hidden="true"></canvas>
+    <div class="vf" aria-hidden="true">
+      <i class="c c1"></i><i class="c c2"></i><i class="c c3"></i><i class="c c4"></i><i class="thirds"></i><i class="focus"></i>
+      <span class="rec"><b></b>REC</span><span class="vtc">00:00:00:00</span><span class="shot">Shot 01 · Toàn cảnh</span>
+      <span class="set">ISO 800 · 1/50 · f/2.8 · 24P</span>
+    </div>
+    <div class="wrap studio-head">
+      <span class="kicker mono">PMedia · Dịch vụ 03 · Sheet 14</span><h2 id="studio-h">Quay chụp</h2>
+      <p class="mono">Chụp sản phẩm · Quay sự kiện · Video ngắn · TVC</p>
+    </div>
+  </div>
+</section>
+
+<!-- 06 · CLOSE — moment 2: the stamp ───────── -->
+<section class="section close" id="lien-he" aria-labelledby="close-h">
+  <div class="wrap close-grid">
+    <div>
+      <span class="kicker mono">Sheet 15 · để trống</span>
+      <h2 id="close-h">Bản vẽ tiếp theo là hệ thống của bạn</h2>
+      <p class="lead">Từ buổi phân tích đầu tiên tới ngày hệ thống chạy ổn định.</p>
+      <div class="actions">
+        <a class="btn btn-solid" href="mailto:hello@vinhtran.example">Gửi email cho Vinh <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+        <a class="btn btn-line" href="#du-an">Xem lại dự án</a>
+      </div>
+    </div>
+    <div class="tb">
+      <div><b>Dự án</b><span>Của bạn</span></div>
+      <div><b>Vai trò</b><span>Dev + Technical PM</span></div>
+      <div><b>Phạm vi</b><span>Kiến trúc → vận hành</span></div>
+      <div><b>Trạng thái</b><span></span></div>
+      <p class="stamp">Sẵn sàng<small>nhận dự án mới</small></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="yr-rail" aria-hidden="true"></div>
+<div class="yr" aria-hidden="true"><i></i><span class="yr-y">2014</span></div>
+<div class="yr-bg" aria-hidden="true"><span class="yr-sub">12 năm làm nghề · 2014 → 2026</span><b class="yr-big">2026</b></div>
+
+<footer>
+  <div class="wrap"><span>© 2026 Vinh Trần · DWG-00 Portfolio</span><span>Logo công cụ: Gil Barbara “logos” (CC0) · Mô hình xe: Alfa Romeo 33 Stradale 1967 · phong cách Blueprint</span></div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" integrity="sha384-HOvlOYPIs/zjoIkWUGXkVmXsjr8GuZLV+Q+rcPwmJOVZVpvTSXQChiN4t9Euv9Vc" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" integrity="sha384-P8VzCVnT9NBUkMrpcIZrJbA7EBjJvh/fJS6PmP+4nLIM284DtsImIv8D0fFjIkeh" crossorigin="anonymous"></script>
+<script>
+(() => {
+  const root = document.documentElement;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = matchMedia('(pointer: fine)').matches;
+
+  // menu (phone)
+  const mb = document.querySelector('.menu-btn');
+  const setMenu = o => { mb.setAttribute('aria-expanded', o); root.classList.toggle('menu-open', o); };
+  mb.addEventListener('click', () => setMenu(mb.getAttribute('aria-expanded') !== 'true'));
+  document.getElementById('site-menu').addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+
+  // CAD crosshair + coordinates in mm (96 dpi)
+  if (fine && !reduce) {
+    const hx = document.querySelector('.xh-x'), hy = document.querySelector('.xh-y'), co = document.querySelector('.coords');
+    let raf = 0, mx = 0, my = 0;
+    addEventListener('pointermove', e => {
+      mx = e.clientX; my = e.clientY; root.classList.add('has-xh');
+      if (!raf) raf = requestAnimationFrame(() => {
+        hx.style.transform = `translateY(${my}px)`; hy.style.transform = `translateX(${mx}px)`;
+        co.textContent = `X ${(mx * .2646).toFixed(1).padStart(5, '0')} · Y ${((my + scrollY) * .2646).toFixed(1).padStart(5, '0')} MM`;
+        raf = 0;
+      });
+    }, { passive: true });
+    document.addEventListener('pointerleave', () => root.classList.remove('has-xh'));
+  }
+
+  // YEAR MARKER: 2014 → this year, read from the visitor's clock so the page never looks out of date
+  const Y0 = 2014, Y = Math.max(new Date().getFullYear(), Y0);
+  const yb = document.querySelector('.yr'), yy = yb.querySelector('.yr-y'), ybg = document.querySelector('.yr-bg');
+  ybg.querySelector('.yr-big').textContent = Y;
+  ybg.querySelector('.yr-sub').textContent = `${Y - Y0} năm làm nghề · ${Y0} → ${Y}`;
+
+  if (!window.gsap || !window.ScrollTrigger || reduce) {
+    root.classList.remove('js');
+    yy.textContent = Y; yb.style.top = 'auto'; yb.style.bottom = '22px'; // at rest: this year, at the bottom
+    return;
+  }
+  gsap.registerPlugin(ScrollTrigger);
+
+  // line work is drawn in drafting order
+  const prep = svg => svg.querySelectorAll('.ln').forEach(el => {
+    const L = el.getTotalLength ? Math.ceil(el.getTotalLength()) + 1 : 0;
+    el.style.strokeDasharray = L; el.style.strokeDashoffset = L;
+  });
+  const draw = (svg, opts = {}) => {
+    const lines = svg.querySelectorAll('.ln'), labels = svg.querySelectorAll('.lb');
+    const tl = gsap.timeline(opts)
+      .to(lines, { strokeDashoffset: 0, duration: 1.1, ease: 'power2.inOut', stagger: 0.035,
+        onComplete: () => gsap.set(lines, { clearProps: 'strokeDasharray,strokeDashoffset' }) });
+    if (labels.length) { gsap.set(labels, { opacity: 0 }); tl.to(labels, { opacity: 1, duration: 0.4, stagger: 0.03 }, '-=0.7'); }
+    return tl;
+  };
+
+  // NAME: anticipation — each letter rises, crouches (squash), launches (stretch), settles
+  const seg = t => window.Intl && Intl.Segmenter ? [...new Intl.Segmenter('vi', { granularity: 'grapheme' }).segment(t)].map(x => x.segment) : [...t.normalize('NFC')];
+  const chars = [];
+  document.querySelectorAll('.h1-line > span').forEach(w => {
+    const t = w.textContent; w.textContent = '';
+    seg(t).forEach(c => { const el = document.createElement('span'); el.className = 'ch'; el.textContent = c; w.appendChild(el); chars.push(el); });
+  });
+  gsap.set(chars, { yPercent: 118 });
+  const nameIn = gsap.timeline().to(chars, { stagger: 0.07, keyframes: [
+    { yPercent: 22, duration: 0.38, ease: 'power2.out' },
+    { yPercent: 30, scaleY: 0.78, scaleX: 1.1, duration: 0.22, ease: 'power2.inOut' },
+    { yPercent: -14, scaleY: 1.14, scaleX: 0.93, duration: 0.3, ease: 'power3.out' },
+    { yPercent: 0, scaleY: 1, scaleX: 1, duration: 0.7, ease: 'elastic.out(1, 0.45)' }
+  ]});
+  if (fine) chars.forEach(c => c.addEventListener('pointerenter', () => {
+    if (gsap.isTweening(c)) return;
+    gsap.timeline()
+      .to(c, { yPercent: 8, scaleY: 0.84, scaleX: 1.08, duration: 0.14, ease: 'power2.in' })
+      .to(c, { yPercent: -16, scaleY: 1.12, scaleX: 0.94, duration: 0.22, ease: 'power3.out' })
+      .to(c, { yPercent: 0, scaleY: 1, scaleX: 1, duration: 0.6, ease: 'elastic.out(1, 0.4)' });
+  }));
+
+  // HERO: rack focus from blur to sharp, name rises, lines draw
+  const heroSvg = document.getElementById('hero-svg');
+  prep(heroSvg);
+  gsap.timeline({ defaults: { ease: 'expo.out' } })
+    .fromTo('.hero-focus', { filter: 'blur(14px)', scale: 1.035 }, { filter: 'blur(0px)', scale: 1, duration: 1.7, ease: 'power3.out', clearProps: 'filter,transform' })
+    .add(nameIn, 0.15)
+    .from('.hero [data-in]', { y: 22, opacity: 0, duration: 1, stagger: 0.08 }, 0.45)
+    .from('.depth-near', { x: 120, opacity: 0, duration: 2 }, 0.2)
+    .add(draw(heroSvg), 0.5)
+    .from('#hero-svg .st', { scale: 0, transformOrigin: '50% 50%', duration: 0.7, ease: 'back.out(2)', stagger: 0.12 }, 1.1);
+
+  // SHOWCASE FILM: the pin and captions live here; the Three.js scene reads window.__film.p
+  const film = window.__film = { p: 0 };
+  const tc = document.querySelector('.film-bar .tc'), chs = gsap.utils.toArray('.chapter');
+  const strip = gsap.utils.toArray('.strip li'), stripBar = document.querySelector('.strip-bar i');
+  const pad = n => String(n).padStart(2, '0');
+  const ftl = gsap.timeline({ scrollTrigger: {
+    trigger: '#showcase', start: 'top top', end: '+=260%', pin: true, scrub: true,
+    onUpdate: self => {
+      const p = film.p = self.progress, f = Math.round(p * 24 * 42), on = p < 0.38 ? 0 : p < 0.66 ? 1 : 2;
+      tc.textContent = `00:00:${pad(Math.floor(f / 24))}:${pad(f % 24)}`;
+      strip.forEach((li, i) => li.classList.toggle('on', i === on && p > 0.1));
+      stripBar.style.transform = `scaleX(${p})`;
+    }
+  }});
+  ftl.to('.film-title', { opacity: 0, y: -40, filter: 'blur(10px)', duration: 0.1 }, 0.05);
+  // chapter cards: shape-mask wipe in, numeral anticipates (dips, then springs up), wipe out
+  [[0.12, 0.34], [0.4, 0.62], [0.68, 1.01]].forEach(([a, b], i) => {
+    ftl.fromTo(chs[i], { clipPath: 'polygon(0% 0%, 0% 0%, -30% 100%, -30% 100%)' }, { clipPath: 'polygon(0% 0%, 130% 0%, 100% 100%, -30% 100%)', duration: 0.07, ease: 'none' }, a)
+      .fromTo(chs[i].querySelector('.ch-no'), { yPercent: 40 }, { keyframes: [{ yPercent: 55, scaleY: 0.85, duration: 0.02 }, { yPercent: -8, scaleY: 1.08, duration: 0.03 }, { yPercent: 0, scaleY: 1, duration: 0.03 }], transformOrigin: '50% 100%' }, a)
+      .fromTo(chs[i].querySelectorAll('.ch-list li'), { x: -24, opacity: 0 }, { x: 0, opacity: 1, stagger: 0.008, duration: 0.03 }, a + 0.03);
+    if (b < 1) ftl.to(chs[i], { clipPath: 'polygon(130% 0%, 130% 0%, 100% 100%, 100% 100%)', duration: 0.05, ease: 'none' }, b);
+  });
+  ftl.set({}, {}, 1);
+  // shape mask reveal: the film opens through a growing circle as it arrives
+  gsap.fromTo('.film-stage', { clipPath: 'circle(9% at 50% 62%)' }, { clipPath: 'circle(75% at 50% 50%)', ease: 'none',
+    scrollTrigger: { trigger: '#showcase', start: 'top bottom', end: 'top top', scrub: true } });
+
+  // 2.5D parallax: as the hero leaves, each plane travels at its own depth
+  gsap.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } })
+    .to('.depth-far', { yPercent: 14, ease: 'none' }, 0)
+    .to('.depth-type', { yPercent: 40, ease: 'none' }, 0)
+    .to('.hero-draw', { yPercent: -10, scale: 0.94, ease: 'none' }, 0)
+    .to('.hero-text', { yPercent: -26, ease: 'none' }, 0)
+    .to('.depth-near', { yPercent: -70, scale: 1.15, ease: 'none' }, 0);
+
+  // depth of field: planes move by distance to the lens
+  if (fine) {
+    const layers = [...document.querySelectorAll('[data-depth]')];
+    const qx = layers.map(l => gsap.quickTo(l, 'x', { duration: 1, ease: 'power3' }));
+    const qy = layers.map(l => gsap.quickTo(l, 'y', { duration: 1, ease: 'power3' }));
+    addEventListener('pointermove', e => {
+      if (scrollY > innerHeight) return;
+      const nx = e.clientX / innerWidth - 0.5, ny = e.clientY / innerHeight - 0.5;
+      layers.forEach((l, i) => { const d = +l.dataset.depth; qx[i](-nx * d); qy[i](-ny * d * 0.6); });
+    }, { passive: true });
+  }
+
+  // CASE FILES
+  const sheets = [...document.querySelectorAll('.sheet')];
+  const arts = sheets.map(s => s.querySelector('svg'));
+  arts.forEach(prep);
+  const drawn = new Set();
+  const artBoxes = sheets.map(s => s.querySelector('.sheet-art'));
+  gsap.set(artBoxes, { clipPath: 'circle(0% at 50% 50%)' });
+  // shape mask reveal: each drawing opens through a circle, then its lines draw
+  const drawSheet = i => { if (!drawn.has(i)) { drawn.add(i);
+    gsap.to(artBoxes[i], { clipPath: 'circle(75% at 50% 50%)', duration: 1.1, ease: 'expo.inOut' }); draw(arts[i], { delay: 0.25 }); } };
+
+  const mm = gsap.matchMedia();
+  mm.add('(min-width: 900px)', () => {
+    const track = document.querySelector('.track');
+    const dist = () => track.offsetWidth - root.clientWidth;
+    const focusPull = () => {
+      const c = innerWidth / 2;
+      sheets.forEach((s, i) => {
+        const r = s.getBoundingClientRect();
+        const d = Math.min(Math.abs(r.left + r.width / 2 - c) / innerWidth, 1);
+        gsap.set(s, { filter: `blur(${(d * 16).toFixed(2)}px)`, scale: 1 - Math.min(d * 0.22, 0.14), opacity: 1 - Math.min(d * 1.1, 0.6) });
+        if (d < 0.2) drawSheet(i);
+      });
+    };
+    gsap.to(track, {
+      x: () => -dist(), ease: 'none',
+      onUpdate: () => focusPull(), // runs on every scrub frame, so blur follows the sheet, not the scrollbar
+      scrollTrigger: {
+        trigger: '#du-an', start: 'top top', end: () => '+=' + dist(), pin: true, scrub: 0.7,
+        invalidateOnRefresh: true, snap: { snapTo: 1 / (sheets.length - 1), directional: false, inertia: false, duration: { min: 0.2, max: 0.6 }, ease: 'power2.inOut', delay: 0.08 },
+        onUpdate: self => { gsap.set('.ruler-mark', { left: `calc(${self.progress * 100}% - 10px)` }); },
+        onRefresh: focusPull
+      }
+    });
+    focusPull();
+    return () => { gsap.set(sheets, { clearProps: 'filter,scale,opacity' }); };
+  });
+  mm.add('(max-width: 899px)', () => {
+    sheets.forEach((s, i) => ScrollTrigger.create({ trigger: s, start: 'top 75%', once: true, onEnter: () => drawSheet(i) }));
+  });
+
+  // GENERAL NOTES: glyphs drawn, notes lettered on with the nib
+  document.querySelectorAll('.note').forEach((n, i) => {
+    const svg = n.querySelector('svg'); prep(svg);
+    const tl = gsap.timeline({ paused: true, delay: i * 0.15 })
+      .add(draw(svg))
+      .from(n.querySelector('.hand'), { clipPath: 'inset(0 100% 0 0)', duration: 1.2, ease: 'power2.inOut', clearProps: 'clipPath' }, 0.4);
+    ScrollTrigger.create({ trigger: n, start: 'top 78%', once: true, onEnter: () => tl.play() });
+  });
+
+  // CLOSE: heading revealed through a moving mask, then the one red stamp slams onto the title block
+  gsap.fromTo('#close-h', { clipPath: 'inset(-20% 100% -20% 0%)' }, { clipPath: 'inset(-20% 0% -20% 0%)', duration: 1.3, ease: 'expo.inOut',
+    scrollTrigger: { trigger: '#lien-he', start: 'top 65%', once: true } });
+  gsap.set('.stamp', { opacity: 0 });
+  ScrollTrigger.create({ trigger: '.tb', start: 'top 70%', once: true, onEnter: () => {
+    gsap.timeline()
+      .fromTo('.stamp', { scale: 2.6, rotate: -26, opacity: 0 }, { scale: 1, rotate: -9, opacity: 0.94, duration: 0.42, ease: 'power4.in' })
+      .fromTo('.tb', { x: -5, y: 3 }, { x: 0, y: 0, duration: 0.6, ease: 'elastic.out(1, 0.3)' });
+  }});
+
+  // MARKETING: speed ramp. Scroll is the edit's timeline; the reel's own time is remapped through it,
+  // fast between frames and nearly frozen on each one
+  const reel = document.querySelector(".reel-strip"), frames = [...reel.children], NF = frames.length;
+  const blurNode = document.querySelector('#mblur feGaussianBlur');
+  const spdEl = document.querySelector('.tl-speed'), tcEl = document.querySelector('.tl-tc'), headEl = document.querySelector('.tl-head');
+  const A = 0.94; // ramp depth: 1 − A is the slow-motion floor
+  const remap = p => { const u = p * (NF - 1), k = Math.min(Math.floor(u), NF - 2), f = u - k; return k + f - A * Math.sin(2 * Math.PI * f) / (2 * Math.PI); };
+  const speedAt = p => 1 - A * Math.cos(2 * Math.PI * ((p * (NF - 1)) % 1));
+  const shown = sp => 0.2 + (sp - (1 - A)) / (2 * A) * 3.8; // read out as 0.2× … 4.0×
+  { let d = '';
+    for (let i = 0; i <= 200; i++) d += `${i ? 'L' : 'M'}${i * 5} ${(96 - shown(speedAt(i / 200)) / 4.2 * 88).toFixed(1)} `;
+    document.querySelector('.tl-curve').setAttribute('d', d);
+    document.querySelector('.tl-fill').setAttribute('d', d + 'L1000 100 L0 100 Z');
+    frames.forEach((_, k) => { const i = document.createElement('i'); i.className = 'tl-k'; i.style.left = `${k / (NF - 1) * 100}%`; headEl.before(i); }); }
+  let rp = 0, rpp = 0, centres = [], lastX = null, rampOn = false;
+  const measureReel = () => { centres = frames.map(f => f.offsetLeft + f.offsetWidth / 2); lastX = null; };
+  const drawReel = () => {
+    rpp += (rp - rpp) * 0.18;
+    const c = remap(rpp), k = Math.min(Math.floor(c), NF - 2), f = c - k;
+    const x = innerWidth / 2 - (centres[k] + (centres[k + 1] - centres[k]) * f);
+    const blur = lastX === null ? 0 : Math.min(Math.abs(x - lastX) * 0.6, 18); lastX = x;
+    reel.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`;
+    if (blur > 0.4) { blurNode.setAttribute('stdDeviation', `${blur.toFixed(1)} 0`); reel.style.filter = "url(#mblur)"; } else reel.style.filter = "none";
+    frames.forEach((fr, i) => fr.classList.toggle('on', Math.abs(c - i) < 0.18));
+    spdEl.textContent = shown(speedAt(rpp)).toFixed(2) + '×';
+    const fr = Math.round(c * 2.5 * 24); tcEl.textContent = `00:${pad(Math.floor(fr / 24))}:${pad(fr % 24)}`;
+    headEl.style.left = `${rpp * 100}%`;
+  };
+  ScrollTrigger.create({ trigger: '#dich-vu', start: 'top top', end: () => '+=' + (NF - 1) * innerHeight * 0.9, pin: true,
+    onUpdate: st => { rp = st.progress; }, onToggle: st => { rampOn = st.isActive; },
+    onRefresh: st => { measureReel(); rp = rpp = st.progress; drawReel(); } });
+  gsap.ticker.add(() => { if (rampOn || Math.abs(rp - rpp) > 1e-4) drawReel(); });
+
+  // YEAR MARKER in motion: slides down the left edge as the years count up …
+  const yTop = 84; let ypr = 0, yGeo = null;
+  const placeYear = () => {
+    yb.style.transform = `translateY(${(yTop + ypr * (innerHeight - yTop - 22 - yb.offsetHeight)).toFixed(1)}px)`;
+    yy.textContent = Y0 + Math.round(ypr * (Y - Y0));
+  };
+  ScrollTrigger.create({ start: 0, endTrigger: '#lien-he', end: 'top 80%', refreshPriority: -1,
+    onUpdate: st => { ypr = st.progress; placeYear(); }, onRefresh: st => { ypr = st.progress; placeYear(); } });
+  // … then at the close it turns and grows into the backdrop (FLIP from the pill to the big year)
+  const measureYear = () => {
+    ybg.style.transform = 'none'; const b = ybg.getBoundingClientRect(), num = ybg.querySelector('b').getBoundingClientRect();
+    const pillH = yb.offsetHeight, pillCx = 6 + yb.offsetWidth / 2, pillCy = innerHeight - 22 - pillH / 2;
+    yGeo = { tx: pillCx - (b.left + b.width / 2), ty: pillCy - (b.top + b.height / 2), s0: (pillH * 0.7) / num.width };
+  };
+  const growYear = q => {
+    if (!yGeo) measureYear();
+    const e = q * q * (3 - 2 * q), on = Math.min(q * 6, 1);
+    ybg.style.transform = `translate(${(yGeo.tx * (1 - e)).toFixed(1)}px,${(yGeo.ty * (1 - e)).toFixed(1)}px) rotate(${(-90 * (1 - e)).toFixed(2)}deg) scale(${(yGeo.s0 + (1 - yGeo.s0) * e).toFixed(4)})`;
+    ybg.style.setProperty('--f', (0.9 * (1 - e)).toFixed(3));
+    ybg.style.opacity = on; yb.style.opacity = 1 - on;
+  };
+  ScrollTrigger.create({ trigger: '#lien-he', start: 'top 80%', end: 'top 12%', refreshPriority: -1,
+    onUpdate: st => growYear(st.progress), onRefresh: st => { yGeo = null; growYear(st.progress); } });
+
+  addEventListener('load', () => ScrollTrigger.refresh());
+})();
+</script>
+<script type="module">
+// SHOWCASE FILM — a blueprint system tower in three acts; camera, focus and light follow window.__film.p
+import * as THREE from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
+
+const section = document.getElementById('showcase');
+const canvas = section.querySelector('.film-gl');
+const root = document.documentElement;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }); }
+catch (e) { section.classList.add('no-gl'); throw e; }
+
+const BG = 0x050a14, LINE = 0xe8f1fa, GLOW = 0x9fd6ff;
+// colours pass straight through as authored: the bokeh pass otherwise ends up sRGB-encoding the frame twice (grey wash)
+THREE.ColorManagement.enabled = false;
+renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
+renderer.setClearColor(BG);
+const scene = new THREE.Scene();
+scene.fog = new THREE.FogExp2(BG, 0.034);
+const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 200);
+
+// seeded random: the same city on every visit
+let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+const sstep = (a, b, x) => { const t = Math.min(Math.max((x - a) / (b - a), 0), 1); return t * t * (3 - 2 * t); };
+
+const dot = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d');
+  const r = g.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, '#fff'); r.addColorStop(.35, 'rgba(255,255,255,.85)'); r.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = r; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
+
+// floor
+const grid = new THREE.GridHelper(140, 140, 0x2a58a6, 0x142b58);
+grid.material.transparent = true; grid.material.opacity = .5; scene.add(grid);
+
+// five named layers, data at the foundation, people and devices on top
+const PLAN = [
+  ['Dữ liệu', ['PostgreSQL', 'SQL Server', 'Redis']],
+  ['Nghiệp vụ', ['Chấm công', 'Bảo trì', 'Đơn hàng · POS']],
+  ['API', ['ASP.NET Core', 'Auth · JWT', 'Background jobs']],
+  ['Tích hợp', ['MQTT', 'SignalR', 'Webhook', 'Zalo OA']],
+  ['Thiết bị · Người dùng', ['Cảm biến IoT', 'Máy chấm công', 'Zalo Mini App', 'QR bảo trì', 'Máy in POS']]
+];
+const labelBox = section.querySelector('.film-labels'), cards = section.querySelector('.chapters'), anchors = [];
+const tag = (cls, html, obj, dy, kind) => { const el = document.createElement('div'); el.className = cls; el.innerHTML = html; labelBox.appendChild(el); anchors.push({ el, obj, dy, kind }); };
+const layers = [], nodes = [];
+for (let i = 0; i < 5; i++) {
+  const g = new THREE.Group(), y = 1.2 + i * 1.7, w = 9.6 - i * 0.7, d = 6.2 - i * 0.45, mats = [];
+  const slab = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(w, .08, d)), new THREE.LineBasicMaterial({ color: LINE, transparent: true, opacity: .9 }));
+  const fill = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshBasicMaterial({ color: 0x1d4185, transparent: true, opacity: .25, side: THREE.DoubleSide, depthWrite: false }));
+  fill.rotation.x = -Math.PI / 2;
+  const m = Math.max(w, d), sub = new THREE.GridHelper(m, Math.round(m * 2), LINE, LINE);
+  sub.scale.set(w / m, 1, d / m); sub.material.transparent = true; sub.material.opacity = .1;
+  g.add(slab, fill, sub);
+  const names = PLAN[i][1], n = names.length;
+  const corner = new THREE.Object3D(); corner.position.set(w / 2 + .15, 0, d / 2); g.add(corner);
+  tag('fl-layer', `<b>L${i + 1}</b>${PLAN[i][0]}`, corner, 0, 'layer' + i);
+  for (let k = 0; k < n; k++) {
+    const s = .34 + rnd() * .22, x = ((k + .5) / n - .5) * (w - 1.8), z = (rnd() - .5) * (d - 1.8);
+    const box = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(s, s * 1.5, s)), new THREE.LineBasicMaterial({ color: LINE, transparent: true, opacity: 1 }));
+    const core = new THREE.Mesh(new THREE.BoxGeometry(s * .62, s * .93, s * .62), new THREE.MeshBasicMaterial({ color: GLOW, transparent: true, opacity: .12, blending: THREE.AdditiveBlending, depthWrite: false }));
+    box.position.set(x, s * .75 + .05, z); core.position.copy(box.position); core.userData.glow = true; // driven in act III
+    g.add(box, core);
+    tag('fl-node', names[k], box, s * .75 + .08, 'node');
+    nodes.push({ core, phase: rnd() * 6.28, world: new THREE.Vector3(x, y + s * .75, z), layer: i });
+  }
+  g.traverse(o => { if (o.material && !o.userData.glow) mats.push([o.material, o.material.opacity]); });
+  g.position.y = y; scene.add(g); layers.push({ g, y, mats });
+}
+
+// links between neighbouring layers, and the data that flows along them
+const links = [];
+for (let i = 0; i < 4; i++) {
+  const a = nodes.filter(n => n.layer === i), b = nodes.filter(n => n.layer === i + 1);
+  a.forEach(na => { const nb = b.reduce((p, c) => (c.world.distanceTo(na.world) < p.world.distanceTo(na.world) ? c : p)); links.push([na.world, nb.world]); });
+  b.forEach(nb => { if (rnd() > .5) links.push([a[Math.floor(rnd() * a.length)].world, nb.world]); });
+}
+const linkGeo = new THREE.BufferGeometry().setFromPoints(links.flat());
+const linkMat = new THREE.LineBasicMaterial({ color: GLOW, transparent: true, opacity: 0 });
+scene.add(new THREE.LineSegments(linkGeo, linkMat));
+const PER = 7, flowPos = new Float32Array(links.length * PER * 3), flowOff = Float32Array.from({ length: links.length * PER }, () => rnd());
+const flowGeo = new THREE.BufferGeometry(); flowGeo.setAttribute('position', new THREE.BufferAttribute(flowPos, 3));
+const flowMat = new THREE.PointsMaterial({ size: .16, map: dot, color: GLOW, transparent: true, opacity: 0, alphaTest: .05, blending: THREE.AdditiveBlending });
+scene.add(new THREE.Points(flowGeo, flowMat));
+
+// dust in the air: the near motes turn into bokeh
+const DUST = innerWidth < 900 ? 500 : 1100, dustPos = new Float32Array(DUST * 3);
+for (let i = 0; i < DUST; i++) { dustPos[i * 3] = (rnd() - .5) * 50; dustPos[i * 3 + 1] = rnd() * 20; dustPos[i * 3 + 2] = (rnd() - .5) * 50; }
+const dustGeo = new THREE.BufferGeometry(); dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPos, 3));
+// fixed pixel size: motes passing the lens must not swell into a wash; the bokeh pass softens them by depth
+const dustMat = new THREE.PointsMaterial({ size: 3, sizeAttenuation: false, map: dot, color: 0xcfe3ff, transparent: true, opacity: .7, alphaTest: .05, blending: THREE.AdditiveBlending });
+const dust = new THREE.Points(dustGeo, dustMat); scene.add(dust);
+
+// act III: a scan ring climbs the running system
+const ring = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(Array.from({ length: 96 }, (_, i) => new THREE.Vector3(Math.cos(i / 96 * 6.283) * 6.2, 0, Math.sin(i / 96 * 6.283) * 6.2))),
+  new THREE.LineBasicMaterial({ color: GLOW, transparent: true, opacity: 0 }));
+scene.add(ring);
+
+// camera: wide low → inside the layers → crane up for the reveal
+const camPath = new THREE.CatmullRomCurve3([[17, 2.2, 21], [10, 4, 12.5], [4.6, 4.3, 5.6], [-3.2, 6.4, 6.2], [-9.5, 11.5, 12.5], [-15, 15.5, 9.5]].map(v => new THREE.Vector3(...v)));
+const lookPath = new THREE.CatmullRomCurve3([[0, 3, 0], [0, 3.6, 0], [0, 4.4, 0], [0, 5, 0], [0, 5.2, 0], [0, 5.6, 0]].map(v => new THREE.Vector3(...v)));
+const look = new THREE.Vector3();
+
+// post: depth of field, then tone/colour output
+const rt = new THREE.WebGLRenderTarget(1, 1, { samples: 4, type: THREE.HalfFloatType });
+const composer = new EffectComposer(renderer, rt);
+composer.addPass(new RenderPass(scene, camera));
+const bokeh = new BokehPass(scene, camera, { focus: 20, aperture: .004, maxblur: .012 });
+composer.addPass(bokeh);
+
+const resize = () => {
+  const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return;
+  renderer.setPixelRatio(Math.min(devicePixelRatio, w < 900 ? 1 : 1.5));
+  renderer.setSize(w, h, false); composer.setPixelRatio(renderer.getPixelRatio()); composer.setSize(w, h);
+  camera.aspect = w / h; camera.fov = w < h ? 54 : 32;
+  // keep the subject clear of the chapter cards: right of them on wide screens, above them on tall ones
+  if (w < h) camera.setViewOffset(w, h, 0, h * .14, w, h); else camera.setViewOffset(w, h, -w * .15, 0, w, h);
+};
+new ResizeObserver(() => { resize(); if (reduce) requestAnimationFrame(frame); }).observe(canvas); resize();
+
+let visible = true, sp = window.__film ? 0 : .8, t = 0, last = performance.now(), mx = 0, my = 0;
+new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(section);
+addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; }, { passive: true });
+
+function frame(now) {
+  const dt = Math.min((now - last) / 1000, .05); last = now;
+  t += dt;
+  const target = window.__film ? window.__film.p : .8;
+  sp += (target - sp) * Math.min(dt * 4, 1); // a little inertia, like a dolly on rails
+
+  // act I: layers rise into place, bottom first
+  layers.forEach((L, i) => {
+    const e = sstep(0, 1, sp / .3 * 1.5 - i * .12);
+    L.g.position.y = L.y - (1 - e) * 5; L.g.scale.set(.3 + .7 * e, 1, .3 + .7 * e);
+    L.mats.forEach(([m, o]) => { m.opacity = o * e; });
+  });
+  // act II: links appear and data flows
+  const flow = sstep(.3, .44, sp), live = sstep(.62, .76, sp);
+  linkMat.opacity = .28 * flow; flowMat.opacity = flow;
+  links.forEach(([a, b], li) => { for (let k = 0; k < PER; k++) { const j = li * PER + k, u = (flowOff[j] + t * (.25 + live * .35)) % 1;
+    flowPos[j * 3] = a.x + (b.x - a.x) * u; flowPos[j * 3 + 1] = a.y + (b.y - a.y) * u; flowPos[j * 3 + 2] = a.z + (b.z - a.z) * u; } });
+  flowGeo.attributes.position.needsUpdate = true;
+  // act III: the system runs
+  nodes.forEach(n => { n.core.material.opacity = (.12 + live * (.5 + .3 * Math.sin(t * 3 + n.phase))) * sstep(0, .3, sp); });
+  grid.material.opacity = .5 + live * .25;
+  const climb = (t * .35) % 1; ring.position.y = .6 + climb * 8.8; ring.material.opacity = live * (1 - climb) * .9;
+  dust.rotation.y = t * .01; dust.position.y = Math.sin(t * .2) * .3;
+
+  camPath.getPointAt(sp, camera.position); lookPath.getPointAt(sp, look);
+  camera.position.x += mx * .8; camera.position.y -= my * .5; camera.lookAt(look);
+  // rack focus: the title card sits over a soft system, then the lens pulls onto it
+  const far = camera.position.distanceTo(look);
+  bokeh.uniforms.focus.value = 3 + (far - 3) * sstep(.03, .16, sp);
+  bokeh.uniforms.aperture.value = .005 - .0036 * sstep(.03, .16, sp) - .0006 * sstep(.6, .9, sp); // wide open on the title, stopped down for the reveal
+  composer.render();
+  placeLabels(sp, bokeh.uniforms.focus.value, bokeh.uniforms.aperture.value);
+}
+
+// labels ride the 3D scene as HTML: projected each frame, scaled by distance and softened off the focal plane (2.5D)
+const v = new THREE.Vector3();
+function placeLabels(sp, focus, aperture) {
+  const W = canvas.clientWidth, H = canvas.clientHeight, wide = W > H;
+  const cardEdge = wide ? cards.getBoundingClientRect().right - canvas.getBoundingClientRect().left + 24 : -1e3;
+  const act2 = sstep(.3, .38, sp) - sstep(.64, .72, sp);
+  anchors.forEach(a => {
+    a.obj.getWorldPosition(v); v.y += a.dy;
+    const dist = v.distanceTo(camera.position); v.project(camera);
+    let alpha = a.kind === 'node' ? act2 : sstep(0, 1, sp / .3 * 1.5 - +a.kind.slice(5) * .12 - .3) * (1 - .75 * act2);
+    const x = (v.x * .5 + .5) * W, y = (-v.y * .5 + .5) * H;
+    if (v.z > 1 || Math.abs(v.x) > 1.05 || Math.abs(v.y) > 1.05) alpha = 0;
+    alpha *= sstep(cardEdge, cardEdge + 80, x); // never under the chapter card
+    if (a.kind !== 'node') a.el.classList.toggle('flip', x > W * .76);
+    const blur = Math.min(Math.abs(dist - focus) * aperture * 400, a.kind === 'node' ? 2.5 : 1.5), k = Math.min(Math.max(10 / dist, .7), 1.25);
+    a.el.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) scale(${k.toFixed(3)})`;
+    a.el.style.opacity = alpha.toFixed(3);
+    a.el.style.filter = blur > .5 ? `blur(${blur.toFixed(1)}px)` : 'none';
+  });
+}
+if (reduce) { sp = 1; t = 2; requestAnimationFrame(frame); }
+else renderer.setAnimationLoop(now => { if (visible) frame(now); else last = now; });
+</script>
+<script type="module">
+// ASSEMBLY — the BOM items fall into the next sheet, become parts, lock into a car, and the car drives off
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const section = document.getElementById('lap-rap'), canvas = section.querySelector('.garage-gl');
+const stepEl = section.querySelector('.g-step'), countEl = section.querySelector('.g-count');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const live = !!(window.gsap && window.ScrollTrigger) && !reduce;
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); }
+catch (e) { section.classList.add('no-gl'); throw e; }
+renderer.setClearColor(0, 0);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+const lin = h => new THREE.Color(h).convertSRGBToLinear(); // the film switched colour management off page-wide, so convert by hand
+
+const scene = new THREE.Scene();
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), .04).texture;
+const sun = new THREE.DirectionalLight(lin(0xffffff), 2.2); sun.position.set(3, 6, 4); scene.add(sun);
+const camera = new THREE.PerspectiveCamera(30, 1, .1, 100), look = new THREE.Vector3();
+
+// the car faces +x, so it drives off to the right of the frame
+const carRoot = new THREE.Group(), sprung = new THREE.Group();
+carRoot.rotation.y = Math.PI / 2; carRoot.add(sprung); scene.add(carRoot);
+const shadow = new THREE.Mesh(new THREE.PlaneGeometry(2.5, 5.2), new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, toneMapped: false, opacity: 0,
+  map: (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'), r = x.createRadialGradient(64, 64, 0, 64, 64, 64);
+    r.addColorStop(0, 'rgba(5,10,20,.8)'); r.addColorStop(.6, 'rgba(5,10,20,.35)'); r.addColorStop(1, 'rgba(5,10,20,0)'); x.fillStyle = r; x.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); })() }));
+shadow.rotation.x = -Math.PI / 2; shadow.position.y = .003; carRoot.add(shadow);
+
+const LOOK = {
+  paint: { color: 0x8f1018, metalness: .3, roughness: .32 },
+  rubber: { color: 0x121314, metalness: 0, roughness: .9 },
+  glass: { color: 0x0c1824, metalness: .4, roughness: .05, opacity: .55 },
+  alloy: { color: 0xc4c8ce, metalness: 1, roughness: .3 },
+  chrome: { color: 0xf2f4f6, metalness: 1, roughness: .08 },
+  lens: { color: 0xf4efe2, metalness: 0, roughness: .1, lamp: 0xffe2a8 },
+  redlens: { color: 0x9c1218, metalness: 0, roughness: .2, lamp: 0xff2a1e },
+  dark: { color: 0x1c1f25, metalness: .2, roughness: .65 }
+};
+const GHOST = lin(0x9fd6ff);
+const mk = name => { const L = LOOK[name] || LOOK.dark;
+  const m = new (name === 'paint' ? THREE.MeshPhysicalMaterial : THREE.MeshStandardMaterial)({ color: lin(L.color), metalness: L.metalness, roughness: L.roughness, transparent: true, opacity: 0 });
+  if (name === 'paint') { m.clearcoat = 1; m.clearcoatRoughness = .08; }
+  m.userData = { base: L.opacity ?? 1, lamp: L.lamp ? lin(L.lamp) : null }; return m; };
+
+// exploded layout (car space: x across, y up, z nose) and the order parts lock in
+const ORDER = ['chassis', 'wheel_FL', 'wheel_FR', 'wheel_RL', 'wheel_RR', 'engine', 'cabin', 'dash', 'body', 'glass', 'trim', 'grille', 'rear', 'wipers'];
+const EXP = { chassis: [0, 0, 0], wheel_FL: [1.3, .15, .9], wheel_FR: [-1.3, .15, .9], wheel_RL: [1.3, .15, -.9], wheel_RR: [-1.3, .15, -.9],
+  engine: [0, 1.1, -.9], cabin: [0, .7, 0], dash: [0, 1.2, .5], body: [0, 1.7, 0], glass: [0, 2.4, .1], trim: [0, 2.05, 0], grille: [0, .4, 1.6], rear: [0, .6, -1.6], wipers: [0, 2.7, .6] };
+const parts = []; let ready = false, pct = 0;
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+let loading = null;
+const load = () => loading ||= import('three/addons/loaders/GLTFLoader.js').then(({ GLTFLoader }) =>
+  new GLTFLoader().loadAsync('assets/car/stradale.glb', e => { if (e.total) pct = e.loaded / e.total; })).then(gltf => {
+  const groups = [...gltf.scene.getObjectByName('stradale').children];
+  for (const g of groups) {
+    const mats = []; g.traverse(m => { if (m.isMesh) { m.material = mk(m.material.name); mats.push(m.material); } });
+    const wheel = g.name.startsWith('wheel');
+    (wheel ? carRoot : sprung).add(g);
+    parts.push({ g, wheel, mats, o: ORDER.indexOf(g.name), home: g.position.clone(), exp: new THREE.Vector3(...(EXP[g.name] || [0, 1.5, 0])),
+      rot: new THREE.Vector3((rnd() - .5) * 1.2, (rnd() - .5) * 1.6, (rnd() - .5) * 1.2) });
+  }
+  parts.sort((a, b) => a.o - b.o); ready = true; resize(); draw();
+}).catch(() => { stepEl.textContent = 'Không tải được mô hình'; });
+
+// the BOM rows lend their names to chips that fall into this sheet
+const rows = live ? [...document.querySelectorAll('.bom li')] : [];
+const fall = document.createElement('div'); fall.className = 'fall'; fall.setAttribute('aria-hidden', 'true'); document.body.appendChild(fall);
+const chips = rows.map(li => { const c = document.createElement('div'); c.className = 'chip';
+  c.innerHTML = `<b>${li.querySelector('.no').textContent}</b>${li.querySelector('.nm').textContent}`; fall.appendChild(c); return c; });
+const names = rows.map(li => li.querySelector('.nm'));
+let sizes = [];
+
+const clamp = x => Math.min(Math.max(x, 0), 1);
+const sstep = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+const easeIO = t => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+const pad = n => String(n).padStart(2, '0');
+
+let W = 1, H = 1, baseR = 10, P = 0, G = live ? 0 : .7, g = G, t = 0, last = performance.now();
+const v = new THREE.Vector3(), targets = [];
+
+function resize() {
+  W = canvas.clientWidth; H = canvas.clientHeight; if (!W || !H) return;
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5)); renderer.setSize(W, H, false);
+  camera.aspect = W / H; camera.fov = W < H ? 40 : 30; camera.updateProjectionMatrix();
+  const tn = Math.tan(camera.fov * Math.PI / 360);
+  baseR = Math.max(3.4 / (tn * camera.aspect), 2.4 / tn) + 1; // fits the exploded parts at every aspect
+  sizes = chips.map(c => [c.offsetWidth, c.offsetHeight]);
+}
+
+function pose() {
+  const asm = sstep(.12, .66, g), d = clamp((g - .74) / .26);
+  // anticipation: the car rolls back and squats before it launches
+  const dist = (d < .22 ? -.35 * Math.sin(d / .22 * Math.PI) : 0) + (d > .16 ? Math.pow((d - .16) / .84, 2) * 16 : 0);
+  carRoot.position.x = dist;
+  sprung.rotation.x = (d < .22 ? .02 * Math.sin(d / .22 * Math.PI) : 0) - .045 * sstep(.18, .32, d) * (1 - sstep(.45, .8, d));
+  const lamps = sstep(.64, .7, g);
+  parts.forEach((p, j) => {
+    const a = sstep(.02 + j * .005, .1 + j * .005, g), s0 = .12 + j * .03, k = easeIO(clamp((g - s0) / .14)), free = 1 - k;
+    p.g.visible = a > 0;
+    p.g.position.copy(p.home).addScaledVector(p.exp, free); p.g.position.y += Math.sin(t * 1.3 + j) * .05 * free;
+    p.g.rotation.set(p.rot.x * free + (p.wheel ? dist / .345 : 0), p.rot.y * free, p.rot.z * free);
+    const glow = .9 * free * a;
+    p.mats.forEach(m => { const L = m.userData.lamp, on = L ? lamps * 1.4 : 0; m.opacity = m.userData.base * a;
+      m.emissive.setRGB(GHOST.r * glow + (L ? L.r * on : 0), GHOST.g * glow + (L ? L.g * on : 0), GHOST.b * glow + (L ? L.b * on : 0)); });
+  });
+  shadow.material.opacity = sstep(.14, .26, g);
+  // camera swings from a high three-quarter view down to the profile the car drives off in
+  const phi = .62 - .3 * asm, R = baseR * (1.12 - (W < H ? .42 : .14) * asm); // phones push in further once the parts are home
+  camera.position.set(Math.sin(phi) * R, 2.6 - 1.3 * asm, Math.cos(phi) * R);
+  // look starts high so the floating parts sit clear of the heading
+  look.set(Math.min(Math.max(dist, 0), 3) * .35, 2 - 1.55 * asm, 0); camera.lookAt(look);
+  // readout
+  const n = parts.filter((p, j) => g >= .26 + j * .03).length;
+  stepEl.textContent = !ready ? `Tải mô hình · ${Math.round(pct * 100)}%` : g < .1 ? '01 · Nhận vật tư' : g < .7 ? '02 · Lắp ráp' : '03 · Lăn bánh';
+  countEl.textContent = `${pad(n)} / ${pad(parts.length || 14)}`;
+}
+
+// chips land where the parts will float; before the model arrives they land on a grid
+function placeChips() {
+  if (!chips.length) return;
+  camera.updateMatrixWorld();
+  const cr = canvas.getBoundingClientRect(), conv = sstep(0, .1, g);
+  chips.forEach((c, i) => {
+    const u = clamp((P - i * .018) / .68), hide = u <= 0 || conv >= 1;
+    rows[i].classList.toggle('taken', u > .02);
+    if (hide) { c.style.opacity = 0; return; }
+    let tx, ty; const p = ready && parts[i % parts.length];
+    if (p) { v.copy(p.home).add(p.exp); carRoot.localToWorld(v).project(camera); tx = (v.x * .5 + .5) * W; ty = (-v.y * .5 + .5) * H + (i >= parts.length ? 26 : 0); }
+    else { tx = W * (.2 + (i % 6) * .12); ty = H * (.4 + Math.floor(i / 6) * .13); }
+    tx += cr.left; ty += cr.top;
+    const nr = names[i].getBoundingClientRect(), [w, h] = sizes[i], fx = nr.left + w / 2, fy = nr.top + nr.height / 2;
+    const f = u < .14 ? 0 : (u - .14) / .86, hop = u < .14 ? -26 * Math.sin(u / .14 * Math.PI) : 0; // a little hop before the drop
+    const x = fx + (tx - fx) * (1 - (1 - f) * (1 - f)), y = fy + (ty - fy) * f * f + hop;
+    const rot = (i % 2 ? 1 : -1) * (6 + i % 4 * 5) * Math.sin(f * Math.PI);
+    c.style.transform = `translate3d(${(x - w / 2).toFixed(1)}px,${(y - h / 2).toFixed(1)}px,0) rotate(${rot.toFixed(1)}deg) scale(${(1 - conv * .5).toFixed(3)})`;
+    c.style.opacity = (1 - conv).toFixed(3);
+  });
+}
+
+function draw() { pose(); renderer.render(scene, camera); placeChips(); }
+new ResizeObserver(() => { resize(); if (!live) draw(); }).observe(canvas); resize();
+
+// fetch the model when the BOM comes near, not on page load
+new IntersectionObserver(([e], o) => { if (e.isIntersecting) { load(); o.disconnect(); } }, { rootMargin: '0px 0px 120% 0px' }).observe(document.getElementById('nang-luc'));
+
+if (live) {
+  ScrollTrigger.create({ trigger: '#nang-luc', start: 'bottom 85%', endTrigger: section, end: 'top top',
+    onUpdate: s => { P = s.progress; placeChips(); }, onLeaveBack: () => { P = 0; placeChips(); } });
+  ScrollTrigger.create({ trigger: section, start: 'top top', end: '+=320%', pin: true, onUpdate: s => { G = s.progress; } });
+  ScrollTrigger.sort(); ScrollTrigger.refresh();
+  let visible = false;
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(section);
+  renderer.setAnimationLoop(now => {
+    const dt = Math.min((now - last) / 1000, .05); last = now;
+    if (!visible) return;
+    t += dt; g += (G - g) * Math.min(dt * 6, 1); draw();
+  });
+}
+</script>
+<script type="module">
+// VIRTUAL MARKETING ROOM — camera projection mapping: a drawing made from one viewpoint is projected onto
+// simple geometry; while the camera sits at the projector it reads as flat, once it moves the room appears
+import * as THREE from 'three';
+
+const section = document.getElementById('phong-ao'), canvas = section.querySelector('.room-gl');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const live = !!(window.gsap && window.ScrollTrigger) && !reduce;
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true }); }
+catch (e) { section.classList.add('no-gl'); throw e; }
+renderer.outputColorSpace = THREE.LinearSRGBColorSpace; // the drawing's colours go out as drawn
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x0b1736);
+
+// the projector, and the room it paints
+const proj = new THREE.PerspectiveCamera(46, 16 / 9, .1, 60); proj.position.set(0, 2.5, 8.4); proj.lookAt(0, 1.55, -3); proj.updateMatrixWorld();
+const projVP = new THREE.Matrix4().multiplyMatrices(proj.projectionMatrix, proj.matrixWorldInverse);
+const ROOM = { w: 12, h: 4.6, z0: -6, z1: 3 };
+const boxes = []; // [cx, cy, cz, sx, sy, sz, label?]
+const ROLES = ['Chiến lược', 'Nội dung', 'Thiết kế', 'Quảng cáo', 'SEO', 'Đo lường'], ROLE = i => `${String(i + 1).padStart(2, '0')} ${ROLES[i].toUpperCase()}`;
+ROLES.forEach((r, i) => {
+  const x = (i % 3 - 1) * 3.4, z = i < 3 ? -3.8 : -.9;
+  boxes.push([x, .38, z, 2.3, .76, 1.1, i < 3 ? null : ROLE(i)]);  // desk; the front row is labelled on its face
+  boxes.push([x, 1.12, z - .32, 1.15, .7, .07]);                  // monitor
+  boxes.push([x + .62, .48, z + .95, .56, .96, .56]);              // chair, pulled aside
+});
+boxes.push([-5.6, 1.1, -2.2, .7, 2.2, 1.6]); // shelf on the left wall
+
+// the drawing, made from the projector's own viewpoint so it lines up with the geometry
+const TW = 2048, TH = 1152, cv = document.createElement('canvas'); cv.width = TW; cv.height = TH;
+const g = cv.getContext('2d'), P = new THREE.Vector3();
+const to2d = (x, y, z) => { P.set(x, y, z).project(proj); return [(P.x * .5 + .5) * TW, (-P.y * .5 + .5) * TH]; };
+const line = (pts, w = 2, a = .9) => { g.beginPath(); pts.forEach((p, i) => { const [u, v] = to2d(...p); i ? g.lineTo(u, v) : g.moveTo(u, v); }); g.lineWidth = w; g.strokeStyle = `rgba(232,241,250,${a})`; g.stroke(); };
+const poly = (pts, fill) => { g.beginPath(); pts.forEach((p, i) => { const [u, v] = to2d(...p); i ? g.lineTo(u, v) : g.moveTo(u, v); }); g.closePath(); g.fillStyle = fill; g.fill(); g.lineWidth = 2.2; g.strokeStyle = 'rgba(232,241,250,.92)'; g.stroke(); };
+const label = (txt, x, y, z, px, a = 1) => { const [u, v] = to2d(x, y, z), d = P.set(x, y, z).distanceTo(proj.position);
+  g.font = `500 ${Math.round(px * 10 / d)}px "JetBrains Mono", monospace`; g.fillStyle = `rgba(232,241,250,${a})`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(txt, u, v); };
+function paint() {
+  const { w, h, z0, z1 } = ROOM, L = -w / 2, R = w / 2;
+  g.fillStyle = '#132f6a'; g.fillRect(0, 0, TW, TH);
+  for (let x = L; x <= R; x += 1) line([[x, 0, z0], [x, 0, z1]], 1, .22);   // floor grid
+  for (let z = z0; z <= z1; z += 1) line([[L, 0, z], [R, 0, z]], 1, .22);
+  for (let y = 1; y < h; y += 1) { line([[L, y, z0], [R, y, z0]], 1, .1); }
+  line([[L, 0, z1], [L, 0, z0], [R, 0, z0], [R, 0, z1]], 2.4); line([[L, 0, z0], [L, h, z0], [R, h, z0], [R, 0, z0]], 2.4);
+  line([[L, h, z0], [L, h, z1]], 2); line([[R, h, z0], [R, h, z1]], 2);
+  // back wall: the weekly dashboard
+  poly([[-3.6, 2.1, z0], [3.6, 2.1, z0], [3.6, 4.2, z0], [-3.6, 4.2, z0]], '#1a3f86');
+  line([[-3.2, 2.4, z0], [-2.2, 2.9, z0], [-1.2, 2.7, z0], [-.2, 3.4, z0], [.8, 3.2, z0], [1.6, 3.9, z0]], 3, 1);
+  for (let i = 0; i < 5; i++) poly([[2.0 + i * .3, 2.3, z0], [2.2 + i * .3, 2.3, z0], [2.2 + i * .3, 2.55 + i * .28, z0], [2.0 + i * .3, 2.55 + i * .28, z0]], '#9fd6ff');
+  label('KPI TUẦN', -2.6, 3.95, z0, 34, .8);
+  [0, 1, 2].forEach(i => label(ROLE(i), (i - 1) * 3.4, 1.68, z0, 32)); // the back row's names, on the wall above their desks
+  // left wall: the month's plan, sticky notes
+  poly([[L, 1.4, -4.8], [L, 1.4, -3.2], [L, 3.2, -3.2], [L, 3.2, -4.8]], '#173a7c');
+  [[-4.6, 2.8], [-4.2, 2.3], [-3.7, 2.8], [-4.5, 1.8], [-3.8, 1.9]].forEach(([z, y]) => poly([[L, y, z], [L, y, z + .3], [L, y + .3, z + .3], [L, y + .3, z]], '#e8f1fa'));
+  label('KẾ HOẠCH THÁNG', L, 3.45, -4, 26, .75);
+  // furniture far to near, only the faces the projector sees (painter's order)
+  [...boxes].sort((a, b) => P.set(b[0], b[1], b[2]).distanceTo(proj.position) - P.set(a[0], a[1], a[2]).distanceTo(proj.position)).forEach(([cx, cy, cz, sx, sy, sz, txt]) => {
+    const x0 = cx - sx / 2, x1 = cx + sx / 2, y0 = cy - sy / 2, y1 = cy + sy / 2, zA = cz - sz / 2, zB = cz + sz / 2;
+    const faces = [[[0, 0, 1], [[x0, y0, zB], [x1, y0, zB], [x1, y1, zB], [x0, y1, zB]]], [[0, 1, 0], [[x0, y1, zA], [x1, y1, zA], [x1, y1, zB], [x0, y1, zB]]],
+      [[-1, 0, 0], [[x0, y0, zA], [x0, y0, zB], [x0, y1, zB], [x0, y1, zA]]], [[1, 0, 0], [[x1, y0, zA], [x1, y0, zB], [x1, y1, zB], [x1, y1, zA]]]];
+    faces.forEach(([n, pts]) => { const c = pts[0]; if (n[0] * (proj.position.x - c[0]) + n[1] * (proj.position.y - c[1]) + n[2] * (proj.position.z - c[2]) > 0)
+      poly(pts, n[1] ? '#2a58a6' : sz < .1 ? '#3a6cc0' : '#1d4185'); });
+    if (sz < .1) line([[x0 + .12, y0 + .2, zB], [cx - .1, y0 + .4, zB], [cx + .15, y0 + .3, zB], [x1 - .12, y1 - .15, zB]], 2.4, 1); // a chart on each screen
+    if (txt) label(txt, cx - .38, cy, zB + .01, 24);
+  });
+}
+const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.NoColorSpace; tex.anisotropy = 4;
+const mat = new THREE.ShaderMaterial({
+  uniforms: { map: { value: tex }, projVP: { value: projVP }, projPos: { value: proj.position } },
+  vertexShader: `uniform mat4 projVP; varying vec4 vP; varying vec3 vW; varying vec3 vN;
+    void main(){ vec4 w = modelMatrix * vec4(position,1.); vW = w.xyz; vN = normalize(mat3(modelMatrix) * normal); vP = projVP * w; gl_Position = projectionMatrix * viewMatrix * w; }`,
+  fragmentShader: `uniform sampler2D map; uniform vec3 projPos; varying vec4 vP; varying vec3 vW; varying vec3 vN;
+    void main(){ vec2 uv = vP.xy / vP.w * .5 + .5; vec3 c = vec3(.075,.18,.41);
+      if (vP.w > 0. && uv.x > 0. && uv.x < 1. && uv.y > 0. && uv.y < 1.) c = texture2D(map, uv).rgb;
+      vec3 n = gl_FrontFacing ? vN : -vN; // the room is drawn from inside
+      float lit = dot(n, normalize(projPos - vW)); c *= lit > 0. ? 1. : .62; // faces the projector never saw: smeared and darker
+      gl_FragColor = vec4(c, 1.); }`
+});
+// open-fronted room box seen from inside, plus the furniture
+const roomMat = mat.clone(); roomMat.side = THREE.BackSide; roomMat.uniforms = mat.uniforms;
+scene.add(new THREE.Mesh(new THREE.BoxGeometry(ROOM.w, ROOM.h, ROOM.z1 - ROOM.z0), roomMat).translateY(ROOM.h / 2).translateZ((ROOM.z0 + ROOM.z1) / 2));
+boxes.forEach(([cx, cy, cz, sx, sy, sz]) => { const m = new THREE.Mesh(new THREE.BoxGeometry(sx, sy, sz), mat); m.position.set(cx, cy, cz); scene.add(m); });
+// the projector's frustum, seen once the camera pulls back past it
+const fr = new THREE.LineSegments(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: 0x9fd6ff, transparent: true, opacity: 0 }));
+{ const o = proj.position, pts = []; [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(([x, y], i, a) => {
+    const ray = (x, y) => new THREE.Vector3(x, y, .5).unproject(proj).sub(o).normalize().multiplyScalar(13).add(o);
+    const [nx, ny] = a[(i + 1) % 4]; pts.push(o, ray(x, y), o.clone().lerp(ray(x, y), .06), o.clone().lerp(ray(nx, ny), .06)); });
+  fr.geometry.setFromPoints(pts); scene.add(fr);
+  const body = new THREE.Mesh(new THREE.BoxGeometry(.7, .42, .55), new THREE.MeshBasicMaterial({ color: 0xe8f1fa, wireframe: true, transparent: true, opacity: 0 }));
+  body.position.copy(o).add(new THREE.Vector3(0, 0, .3)); body.lookAt(0, 1.55, -3); fr.userData.body = body; scene.add(body); }
+
+const camera = new THREE.PerspectiveCamera(46, 1, .1, 80), look = new THREE.Vector3();
+const path = new THREE.CatmullRomCurve3([[0, 2.5, 8.4], [2.6, 2.9, 6.2], [4.4, 3.3, 3.6], [1.4, 3.6, 2.4], [-3.4, 2.4, 3.2], [-2.6, 5.2, 11.5], [0, 7.2, 17.5]].map(v => new THREE.Vector3(...v)));
+const lookPath = new THREE.CatmullRomCurve3([[0, 1.55, -3], [-.4, 1.2, -2.6], [-1, 1, -2.4], [0, .9, -2.6], [.8, 1, -2.6], [0, 1.4, -2], [0, 1.6, -1]].map(v => new THREE.Vector3(...v)));
+const sstep = (a, b, x) => { const t = Math.min(Math.max((x - a) / (b - a), 0), 1); return t * t * (3 - 2 * t); };
+let p = live ? 0 : .42, pp = p, W = 1, H = 1;
+const resize = () => { W = canvas.clientWidth; H = canvas.clientHeight; if (!W || !H) return;
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5)); renderer.setSize(W, H, false);
+  camera.aspect = W / H; // the drawing lines up whenever the camera sits at the projector, whatever its lens; on a tall screen crop the sides a little
+  camera.fov = THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(23)) * Math.max(1, (16 / 9) / camera.aspect) ** .6)); camera.updateProjectionMatrix(); };
+function draw() {
+  const t = sstep(.1, 1, pp); // a beat on the flat drawing first
+  path.getPointAt(t, camera.position); lookPath.getPointAt(t, look); camera.lookAt(look);
+  const out = sstep(.78, .95, pp); fr.material.opacity = out * .8; fr.userData.body.material.opacity = out * .9;
+  renderer.render(scene, camera);
+}
+(document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { paint(); tex.needsUpdate = true; if (!live) draw(); });
+paint(); new ResizeObserver(() => { resize(); if (!live) draw(); }).observe(canvas); resize();
+if (live) {
+  ScrollTrigger.create({ trigger: section, start: 'top top', end: '+=260%', pin: true, onUpdate: st => { p = st.progress; } });
+  ScrollTrigger.sort(); ScrollTrigger.refresh();
+  let visible = false; new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(section);
+  renderer.setAnimationLoop(() => { if (!visible) return; pp += (p - pp) * .12; draw(); });
+} else draw();
+</script>
+<script type="module">
+// PHOTO & VIDEO — a studio shoot rendered live: three set-ups cut by a liquify warp, graded with film grain,
+// gate weave and a light leak; the section leaves through a VHS tracking wipe onto the next sheet's paper
+import * as THREE from 'three';
+
+const section = document.getElementById('quay-chup'), canvas = section.querySelector('.studio-gl');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const live = !!(window.gsap && window.ScrollTrigger) && !reduce;
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ canvas, antialias: false }); }
+catch (e) { section.classList.add('no-gl'); throw e; }
+
+const NOISE = `
+float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float noise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
+  return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y); }
+float fbm(vec2 p){ float a = .5, s = 0.; for (int i = 0; i < 4; i++){ s += a * noise(p); p *= 2.03; a *= .5; } return s; }`;
+const VS = `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }`;
+
+// pass 1: the set, ray-marched at reduced size (the grain hides it)
+const SHOOT = `precision highp float; varying vec2 vUv;
+uniform vec2 res; uniform float time, shot, push;
+${NOISE}
+float sdBox(vec3 p, vec3 b, float r){ vec3 q = abs(p) - b + r; return length(max(q, 0.)) + min(max(q.x, max(q.y, q.z)), 0.) - r; }
+float sdCyl(vec3 p, float r, float h){ vec2 d = abs(vec2(length(p.xz), p.y)) - vec2(r, h); return min(max(d.x, d.y), 0.) + length(max(d, 0.)); }
+vec2 map(vec3 p){
+  float sw = p.z > -1. ? p.y : p.y > 2. ? p.z + 3. : 2. - length(vec2(p.z + 1., p.y - 2.)); // paper sweep: floor curving into the wall
+  vec2 r = vec2(sw, 1.);
+  float d = sdBox(p - vec3(0., .35, 0.), vec3(1.1, .35, .7), .04); if (d < r.x) r = vec2(d, 5.);       // plinth
+  d = sdBox(p - vec3(-.25, 1.15, 0.), vec3(.32, .45, .16), .12); if (d < r.x) r = vec2(d, 2.);         // bottle
+  d = sdCyl(p - vec3(-.25, 1.75, 0.), .1, .16); if (d < r.x) r = vec2(d, 3.);                         // cap
+  d = length(p - vec3(.52, .98, .18)) - .28; if (d < r.x) r = vec2(d, 4.);                             // sphere
+  return r; }
+vec3 nrm(vec3 p){ vec2 e = vec2(.002, 0.); return normalize(vec3(map(p + e.xyy).x - map(p - e.xyy).x, map(p + e.yxy).x - map(p - e.yxy).x, map(p + e.yyx).x - map(p - e.yyx).x)); }
+float shadow(vec3 ro, vec3 rd){ float s = 1., t = .03; for (int i = 0; i < 24; i++){ float h = map(ro + rd * t).x; s = min(s, 10. * h / t); t += clamp(h, .02, .3); if (s < .01 || t > 6.) break; } return clamp(s, 0., 1.); }
+float ao(vec3 p, vec3 n){ float o = 0.; for (int i = 1; i < 5; i++){ float h = .06 * float(i); o += h - map(p + n * h).x; } return clamp(1. - 3. * o, 0., 1.); }
+void main(){
+  float s0 = step(shot, .5), s2 = step(1.5, shot), s1 = 1. - s0 - s2;
+  vec3 ro = s0 * vec3(0., 1.55, 5.4 - push * .9) + s1 * vec3(-.95 + push * .3, 1.32, 2.3 - push * .35) + s2 * vec3(1.7 - push * .4, 1.05, 3.1);
+  vec3 ta = s0 * vec3(0., 1., 0.) + s1 * vec3(-.18, 1.2, 0.) + s2 * vec3(-.1, 1.1, 0.);
+  float fl = s0 * 1.7 + s1 * 2.3 + s2 * 1.8;
+  vec3 ww = normalize(ta - ro), uu = normalize(cross(ww, vec3(0, 1, 0))), vv = cross(uu, ww);
+  vec2 sp = (vUv - .5) * vec2(res.x / res.y, 1.);
+  vec3 rd = normalize(sp.x * uu + sp.y * vv + fl * ww);
+  // light rig per set-up: soft key / close beauty light / coloured gels
+  vec3 kL = normalize(vec3(-.6, .85, .55)), rL = normalize(vec3(.85, .35, -.5));
+  vec3 kC = mix(vec3(1., .96, .9), vec3(1., .55, .25), s2) * (1. - .55 * s2), rC = mix(vec3(.6, .7, .8), vec3(.1, .75, .9), s2) * (1. + s2);
+  vec3 paper = mix(vec3(.80, .78, .74), vec3(.09, .1, .13), s2);
+  float t = 0.; vec2 h = vec2(0.);
+  for (int i = 0; i < 90; i++){ h = map(ro + rd * t); if (h.x < .001 || t > 14.) break; t += h.x; }
+  vec3 col = paper * .2;
+  if (t < 14.){
+    vec3 p = ro + rd * t, n = nrm(p), r = reflect(rd, n);
+    float dif = max(dot(n, kL), 0.) * shadow(p + n * .01, kL), rim = pow(max(dot(n, rL), 0.), 2.), occ = ao(p, n);
+    float fre = pow(1. - max(dot(n, -rd), 0.), 4.);
+    float box = smoothstep(.15, .05, abs(r.y - .8)) * smoothstep(.5, .3, abs(r.x + .45)); // the softbox seen in reflections
+    vec3 base = h.y == 1. ? paper : h.y == 2. ? vec3(.42, .16, .05) : h.y == 3. ? vec3(.85, .65, .3) : h.y == 4. ? vec3(.05) : vec3(.92);
+    col = base * (kC * dif + .18 * occ) + rC * rim * .6;
+    if (h.y >= 2. && h.y <= 4.) col += (kC * box * 1.6 + fre * .35) * (h.y == 2. ? .7 : 1.) + kC * pow(max(dot(r, kL), 0.), 60.) * 1.5;
+    if (h.y == 1.) col *= 1. - .35 * smoothstep(2., 7., t); // light falls off down the sweep
+  }
+  // event shot: out-of-focus lights hung behind the set
+  if (s2 > 0. && (h.y == 1. || t >= 14.)) for (int i = 0; i < 16; i++){
+    vec2 c = vec2(hash(vec2(float(i), 3.)) * 1.8 - .9, hash(vec2(float(i), 7.)) * .5 + .05) * vec2(res.x / res.y, 1.);
+    float rr = .035 + .04 * hash(vec2(float(i), 11.)), d = length(sp - c);
+    col += mix(vec3(1., .6, .25), vec3(.3, .8, 1.), hash(vec2(float(i), 5.))) * (smoothstep(rr, rr - .006, d) * .4 + smoothstep(rr, rr - .003, d) * smoothstep(rr - .012, rr, d) * .3) * (.8 + .2 * sin(time * 2. + float(i)));
+  }
+  col = col / (1. + col); col = pow(col, vec3(.86)); // soft shoulder, film-like
+  gl_FragColor = vec4(col, 1.);
+}`;
+
+// pass 2: the film — liquify, grain, weave, leak, and the VHS tracking wipe
+const POST = `precision highp float; varying vec2 vUv;
+uniform sampler2D img; uniform vec2 res; uniform float time, warp, wipe; uniform vec4 mouse;
+${NOISE}
+void main(){
+  float asp = res.x / res.y; vec2 uv = vUv;
+  uv += vec2(sin(time * 13.) * .0007, cos(time * 9.) * .0009); // gate weave
+  vec2 q = uv * vec2(asp, 1.);
+  vec2 flow = vec2(fbm(q * 2.2 + vec2(0., time * .25)), fbm(q * 2.2 + vec2(4.1, -time * .25))) - .5;
+  uv += flow * warp * .5;
+  vec2 c = uv - .5; float a = warp * 2.2 * (1. - smoothstep(0., .8, length(c))); uv = .5 + mat2(cos(a), -sin(a), sin(a), cos(a)) * c;
+  vec2 dm = (vUv - mouse.xy) * vec2(asp, 1.); uv -= mouse.zw * exp(-dot(dm, dm) * 22.); // the pointer pushes the picture like a liquify brush
+  // VHS: a tracking band runs down the frame; what it has passed is already the next sheet
+  float band = mix(1.15, -.2, wipe), inB = smoothstep(.13, 0., abs(vUv.y - band));
+  float line = floor(vUv.y * res.y / 3.);
+  float tear = (hash(vec2(line, floor(time * 24.))) - .5) * .09 * inB + (noise(vec2(vUv.y * 40., time * 8.)) - .5) * .006 * step(.001, wipe);
+  uv.x += tear;
+  float ca = .002 + .012 * inB + .006 * warp;
+  vec3 col = vec3(texture2D(img, uv + vec2(ca, 0.)).r, texture2D(img, uv).g, texture2D(img, uv - vec2(ca, 0.)).b);
+  col += (hash(vec2(line, floor(time * 30.))) > .8 ? .35 : 0.) * inB; // dropout lines
+  col = mix(col, vec3(dot(col, vec3(.33))), .5 * inB);
+  // film: flicker, light leak, vignette, grain
+  col *= 1. + .025 * sin(time * 41.);
+  col += vec3(1., .42, .12) * smoothstep(.55, 0., vUv.x + .18 * sin(time * .37) + .1) * (.22 + .1 * sin(time * .9));
+  col *= 1. - .55 * pow(length((vUv - .5) * vec2(1., .8)) * 1.25, 2.2);
+  col += (hash(vUv * res + fract(time * 7.13) * 91.) - .5) * .12;
+  vec3 next = vec3(16., 40., 90.) / 255.; // --b0, the paper of the closing sheet
+  gl_FragColor = vec4(mix(col, next, step(band + .02, vUv.y)), 1.);
+}`;
+
+const rt = new THREE.WebGLRenderTarget(2, 2);
+const U1 = { res: { value: new THREE.Vector2() }, time: { value: 0 }, shot: { value: 0 }, push: { value: 0 } };
+const U2 = { img: { value: rt.texture }, res: { value: new THREE.Vector2() }, time: { value: 0 }, warp: { value: 0 }, wipe: { value: 0 }, mouse: { value: new THREE.Vector4(.5, .5, 0, 0) } };
+const quad = (frag, uniforms) => { const s = new THREE.Scene(), m = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ vertexShader: VS, fragmentShader: frag, uniforms, depthTest: false }));
+  m.frustumCulled = false; s.add(m); return s; };
+const setScene = quad(SHOOT, U1), filmScene = quad(POST, U2), cam = new THREE.Camera();
+
+const SHOTS = [['Shot 01 · Toàn cảnh', 'ISO 400 · 1/125 · f/8 · 24P', [50, 54]], ['Shot 02 · Cận sản phẩm', 'ISO 200 · 1/60 · f/2.8 · 24P', [44, 46]], ['Shot 03 · Đèn màu', 'ISO 1600 · 1/50 · f/1.8 · 24P', [42, 50]]];
+const vf = section.querySelector('.vf'), head = section.querySelector('.studio-head');
+const shotEl = vf.querySelector('.shot'), setEl = vf.querySelector('.set'), tcEl = vf.querySelector('.vtc'), focus = vf.querySelector('.focus');
+let W = 1, H = 1, p = 0, pp = 0, shown = -1;
+const resize = () => { W = canvas.clientWidth; H = canvas.clientHeight; if (!W || !H) return;
+  const dpr = Math.min(devicePixelRatio, W < 700 ? 1.25 : 1); renderer.setPixelRatio(dpr); renderer.setSize(W, H, false);
+  rt.setSize(Math.round(W * dpr * .55), Math.round(H * dpr * .55)); U1.res.value.set(W, H); U2.res.value.set(W * dpr, H * dpr); };
+const sstep = (a, b, x) => { const t = Math.min(Math.max((x - a) / (b - a), 0), 1); return t * t * (3 - 2 * t); };
+function frame(t) {
+  const u = Math.min(pp / .8, 1) * 3, k = Math.min(Math.floor(u), 2), f = Math.min(u - k, 1);
+  U1.shot.value = k; U1.push.value = f; U1.time.value = U2.time.value = t;
+  U2.warp.value = (k < 2 ? sstep(.78, 1, f) : 0) + (k > 0 ? 1 - sstep(0, .22, f) : 0); // the cut sits inside the warp
+  U2.wipe.value = sstep(.8, .96, pp); // done before the pin lets go
+  const m = U2.mouse.value; m.z *= .9; m.w *= .9;
+  if (k !== shown) { shown = k; shotEl.textContent = SHOTS[k][0]; setEl.textContent = SHOTS[k][1];
+    focus.style.left = SHOTS[k][2][0] + '%'; focus.style.top = SHOTS[k][2][1] + '%'; }
+  const fr = Math.floor(t * 24); tcEl.textContent = `00:${String(Math.floor(fr / 1440) % 60).padStart(2, '0')}:${String(Math.floor(fr / 24) % 60).padStart(2, '0')}:${String(fr % 24).padStart(2, '0')}`;
+  const edge = (1 - (1.15 - 1.35 * U2.wipe.value) - .02) * H; // the band's top edge, in stage pixels: same formula as the shader
+  for (const el of [vf, head]) el.style.clipPath = U2.wipe.value > 0 ? `inset(${Math.max(0, edge - el.offsetTop).toFixed(1)}px 0 0 0)` : '';
+  renderer.setRenderTarget(rt); renderer.render(setScene, cam);
+  renderer.setRenderTarget(null); renderer.render(filmScene, cam);
+}
+new ResizeObserver(() => { resize(); if (!live) frame(2); }).observe(canvas); resize();
+if (live) {
+  ScrollTrigger.create({ trigger: section, start: 'top top', end: '+=300%', pin: true, onUpdate: st => { p = st.progress; } });
+  ScrollTrigger.sort(); ScrollTrigger.refresh();
+  if (matchMedia('(pointer: fine)').matches) {
+    let lx = null, ly = null;
+    section.addEventListener('pointermove', e => { const r = canvas.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = 1 - (e.clientY - r.top) / r.height;
+      if (lx !== null) { const m = U2.mouse.value; m.x = x; m.y = y; m.z = Math.max(-.06, Math.min(.06, m.z + (x - lx) * .5)); m.w = Math.max(-.06, Math.min(.06, m.w + (y - ly) * .5)); }
+      lx = x; ly = y; }, { passive: true });
+  }
+  let visible = false; new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(section);
+  const t0 = performance.now();
+  renderer.setAnimationLoop(() => { if (!visible) return; pp += (p - pp) * .14; frame((performance.now() - t0) / 1000); });
+} else frame(2);
+</script>
+</body>
+</html>
