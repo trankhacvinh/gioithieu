@@ -206,7 +206,7 @@ h2{margin:0;font:700 clamp(44px,5.4vw,84px)/1.04 var(--f-d);text-transform:upper
 .film-stage{position:relative;height:100svh;overflow:hidden;--lb:clamp(44px,calc((100svh - 100vw / 2.39) / 2),15svh)}
 .film-gl,.film-still{position:absolute;inset:0;width:100%;height:100%;display:block}
 .film-still{display:none;background:radial-gradient(50% 45% at 50% 55%,rgba(42,88,166,.6),transparent 70%),linear-gradient(rgba(232,241,250,.06) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,rgba(232,241,250,.06) 1px,transparent 1px) 0 0/40px 40px,#050a14}
-.no-gl .film-still{display:block}
+.no-gl .film-still,.gl-lost .film-still{display:block}
 .film-stage::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;background:radial-gradient(85% 75% at 50% 50%,transparent 50%,rgba(0,0,0,.65))}
 .film-grain{position:absolute;inset:-40%;z-index:2;pointer-events:none;opacity:.1;animation:grain .5s steps(3) infinite;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
@@ -1377,6 +1377,19 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;padding-block:2
   addEventListener('load', () => ScrollTrigger.refresh());
 })();
 </script>
+<script>
+// GPU budget: the page has four WebGL scenes, and a browser short on GPU memory or contexts drops the oldest one (the film).
+// Each scene holds its context only while its section is within a screen of view; a context lost anyway shows the scene's still.
+window.glKeep = (renderer, section, onRestore) => {
+  const c = renderer.domElement; let parked = false;
+  c.addEventListener('webglcontextlost', () => { if (!parked) section.classList.add('gl-lost'); });
+  c.addEventListener('webglcontextrestored', () => { parked = false; section.classList.remove('gl-lost'); if (onRestore) onRestore(); });
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting) { if (parked) renderer.forceContextRestore(); }
+    else if (!parked && !renderer.getContext().isContextLost()) { parked = true; renderer.forceContextLoss(); }
+  }, { rootMargin: '100% 0px' }).observe(section);
+};
+</script>
 <script type="module">
 // SHOWCASE FILM — a blueprint system tower in three acts; camera, focus and light follow window.__film.p
 import * as THREE from 'three';
@@ -1389,8 +1402,9 @@ const canvas = section.querySelector('.film-gl');
 const root = document.documentElement;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let renderer;
-try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }); }
+try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true }); }
 catch (e) { section.classList.add('no-gl'); throw e; }
+if (!reduce) glKeep(renderer, section);
 
 const BG = 0x050a14, LINE = 0xe8f1fa, GLOW = 0x9fd6ff;
 // colours pass straight through as authored: the bokeh pass otherwise ends up sRGB-encoding the frame twice (grey wash)
@@ -1577,7 +1591,8 @@ renderer.outputColorSpace = THREE.SRGBColorSpace;
 const lin = h => new THREE.Color(h).convertSRGBToLinear(); // the film switched colour management off page-wide, so convert by hand
 
 const scene = new THREE.Scene();
-scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), .04).texture;
+const makeEnv = () => { scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), .04).texture; };
+makeEnv(); if (live) glKeep(renderer, section, makeEnv);
 const sun = new THREE.DirectionalLight(lin(0xffffff), 2.2); sun.position.set(3, 6, 4); scene.add(sun);
 const camera = new THREE.PerspectiveCamera(30, 1, .1, 100), look = new THREE.Vector3();
 
@@ -1705,7 +1720,9 @@ function draw() { pose(); renderer.render(scene, camera); placeChips(); }
 new ResizeObserver(() => { resize(); if (!live) draw(); }).observe(canvas); resize();
 
 // fetch the model when the BOM comes near, not on page load
-new IntersectionObserver(([e], o) => { if (e.isIntersecting) { load(); o.disconnect(); } }, { rootMargin: '0px 0px 120% 0px' }).observe(document.getElementById('nang-luc'));
+// (watch the garage too: a visitor who jumps past the BOM, or comes back up from below, still gets the car)
+{ const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { load(); io.disconnect(); } }, { rootMargin: '120% 0px' });
+  io.observe(document.getElementById('nang-luc')); io.observe(section); }
 
 if (live) {
   ScrollTrigger.create({ trigger: '#nang-luc', start: 'bottom 85%', endTrigger: section, end: 'top top',
@@ -1732,6 +1749,7 @@ const live = !!(window.gsap && window.ScrollTrigger) && !reduce;
 let renderer;
 try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true }); }
 catch (e) { section.classList.add('no-gl'); throw e; }
+if (live) glKeep(renderer, section);
 renderer.outputColorSpace = THREE.LinearSRGBColorSpace; // the drawing's colours go out as drawn
 const scene = new THREE.Scene(); scene.background = new THREE.Color(0x0b1736);
 
@@ -1846,6 +1864,7 @@ const live = !!(window.gsap && window.ScrollTrigger) && !reduce;
 let renderer;
 try { renderer = new THREE.WebGLRenderer({ canvas, antialias: false }); }
 catch (e) { section.classList.add('no-gl'); throw e; }
+if (live) glKeep(renderer, section);
 
 const NOISE = `
 float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
